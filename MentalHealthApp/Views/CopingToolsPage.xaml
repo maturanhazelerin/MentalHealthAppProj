@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.CopingToolsPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Padding="25" Spacing="15">
+
+        <!-- Title -->
+        <Label
+            Text="🌿 Coping Tools"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"/>
+
+        <!-- Search -->
+        <SearchBar
+            Placeholder="Search coping tools..."
+            BackgroundColor="#F5F5F5"
+            TextChanged="OnSearchChanged"/>
+
+        <!-- Tools List -->
+        <ScrollView>
+
+            <VerticalStackLayout Spacing="12">
+
+                <!-- Card 1 -->
+                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="🌬 Breathing Exercise" FontAttributes="Bold" FontSize="18"/>
+                        <Label Text="Slow inhale, hold, and exhale cycles" TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 2 -->
+                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="🧠 Grounding Technique" FontAttributes="Bold" FontSize="18"/>
+                        <Label Text="5 things you see, 4 feel, 3 hear..." TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 3 -->
+                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="🎵 Music Therapy" FontAttributes="Bold" FontSize="18"/>
+                        <Label Text="Listen to calming or focus music" TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 4 -->
+                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="✍ Journaling Prompt" FontAttributes="Bold" FontSize="18"/>
+                        <Label Text="Write what you're feeling right now" TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 5 -->
+                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
+                    <VerticalStackLayout>
+                        <Label Text="🤸 Stretching" FontAttributes="Bold" FontSize="18"/>
+                        <Label Text="Release tension from your body" TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

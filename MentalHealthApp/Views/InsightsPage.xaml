@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.InsightsPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Padding="25" Spacing="15">
+
+        <!-- Title -->
+        <Label
+            Text="📊 Insights"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"/>
+
+        <!-- Time Filters -->
+        <HorizontalStackLayout Spacing="10">
+
+            <Button Text="3 Days"
+                    BackgroundColor="#EAF3FF"
+                    TextColor="#4A90E2"/>
+
+            <Button Text="7 Days"
+                    BackgroundColor="#EAF3FF"
+                    TextColor="#4A90E2"/>
+
+            <Button Text="30 Days"
+                    BackgroundColor="#EAF3FF"
+                    TextColor="#4A90E2"/>
+
+        </HorizontalStackLayout>
+
+        <!-- PIE CHART PLACEHOLDER -->
+        <Frame
+            HeightRequest="250"
+            BackgroundColor="#F7FAFF"
+            BorderColor="#D6E8FF"
+            CornerRadius="18"
+            Padding="10">
+
+            <Label
+                Text="🥧 Pie Chart (Mood Breakdown)"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="Gray"/>
+        </Frame>
+
+        <!-- LEGEND (5 MOODS) -->
+        <VerticalStackLayout Spacing="10">
+
+            <Label Text="Legend"
+                   FontAttributes="Bold"
+                   FontSize="18"/>
+
+            <HorizontalStackLayout>
+                <Label Text="😊 Happy" WidthRequest="120"/>
+                <Label Text="40%" TextColor="Gray"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="😢 Sad" WidthRequest="120"/>
+                <Label Text="20%" TextColor="Gray"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="😰 Anxious" WidthRequest="120"/>
+                <Label Text="20%" TextColor="Gray"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="😠 Angry" WidthRequest="120"/>
+                <Label Text="10%" TextColor="Gray"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="😐 Neutral" WidthRequest="120"/>
+                <Label Text="10%" TextColor="Gray"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.WelcomePage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="20"
+        Padding="30">
+
+        <!-- Logo Placeholder -->
+        <Label
+            Text="🧠"
+            FontSize="80"
+            HorizontalOptions="Center" />
+
+        <!-- App Name -->
+        <Label
+            Text="MindTrack"
+            FontSize="36"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"
+            HorizontalOptions="Center" />
+
+        <!-- Tagline -->
+        <Label
+            Text="Your mental wellness companion"
+            FontSize="16"
+            TextColor="Gray"
+            HorizontalOptions="Center" />
+
+        <!-- Login Button -->
+        <Button
+            Text="Log In"
+            BackgroundColor="#4A90E2"
+            TextColor="White"
+            WidthRequest="250"
+            HeightRequest="50"
+            CornerRadius="25"
+            Clicked="OnLoginClicked"/>
+
+
+        <!-- Sign Up Button -->
+        <Button
+            Text="Sign Up"
+            BackgroundColor="White"
+            TextColor="#4A90E2"
+            BorderColor="#4A90E2"
+            BorderWidth="2"
+            WidthRequest="250"
+            HeightRequest="50"
+            CornerRadius="25"
+            Clicked="OnSignUpClicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

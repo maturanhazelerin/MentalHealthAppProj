@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.JournalPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout
+        Padding="25"
+        Spacing="15">
+
+        <!-- Title -->
+        <Label
+            Text="📖 My Journal"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="Black"/>
+
+        <!-- Search -->
+        <SearchBar
+            Placeholder="Search journal entries..."
+            BackgroundColor="#F5F5F5"
+            HeightRequest="45"/>
+
+        <!-- New Entry Button -->
+        <Button
+            Text="+ New Entry"
+            BackgroundColor="#4A90E2"
+            TextColor="White"
+            HeightRequest="50"
+            CornerRadius="12"/>
+
+        <!-- Entries List (temporary UI) -->
+        <ScrollView>
+
+            <VerticalStackLayout Spacing="15">
+
+                <!-- Entry 1 -->
+                <Frame
+                    CornerRadius="12"
+                    Padding="15"
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="📝 First Day of College"
+                               FontSize="18"
+                               FontAttributes="Bold"/>
+
+                        <Label Text="July 6, 2026"
+                               FontSize="12"
+                               TextColor="Gray"/>
+
+                        <Label Text="Today I felt overwhelmed but excited..."
+                               FontSize="13"
+                               TextColor="Black"/>
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- Entry 2 -->
+                <Frame
+                    CornerRadius="12"
+                    Padding="15"
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label Text="📝 Stress Day"
+                               FontSize="18"
+                               FontAttributes="Bold"/>
+
+                        <Label Text="July 5, 2026"
+                               FontSize="12"
+                               TextColor="Gray"/>
+
+                        <Label Text="Exams are getting harder and I feel tired..."
+                               FontSize="13"
+                               TextColor="Black"/>
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

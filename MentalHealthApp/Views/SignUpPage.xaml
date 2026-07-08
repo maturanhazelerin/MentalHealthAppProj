@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.SignUpPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20">
+
+        <!-- Back Button -->
+        <Button
+            Text="←"
+            FontSize="24"
+            BackgroundColor="Transparent"
+            TextColor="#4A90E2"
+            HorizontalOptions="Start"
+            Clicked="OnBackClicked"/>
+
+        <!-- Title -->
+        <Label
+            Text="Create Account"
+            FontSize="32"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"
+            HorizontalOptions="Center"/>
+
+        <!-- Subtitle -->
+        <Label
+            Text="Create your account and begin your wellness journey."
+            FontSize="16"
+            TextColor="Gray"
+            HorizontalOptions="Center"/>
+
+        <!-- Full Name -->
+        <Label
+            Text="Full Name"
+            FontAttributes="Bold"
+            FontSize="16"/>
+
+        <Entry
+            Placeholder="Enter your full name"
+            HeightRequest="50"
+            BackgroundColor="#F5F5F5"/>
+
+        <!-- Email -->
+        <Label
+            Text="Email"
+            FontAttributes="Bold"
+            FontSize="16"/>
+
+        <Entry
+            Placeholder="Enter your email"
+            Keyboard="Email"
+            HeightRequest="50"
+            BackgroundColor="#F5F5F5"/>
+
+        <!-- Password -->
+        <Label
+            Text="Password"
+            FontAttributes="Bold"
+            FontSize="16"/>
+
+        <Entry
+            Placeholder="Create a password"
+            IsPassword="True"
+            HeightRequest="50"
+            BackgroundColor="#F5F5F5"/>
+
+        <!-- Confirm Password -->
+        <Label
+            Text="Confirm Password"
+            FontAttributes="Bold"
+            FontSize="16"/>
+
+        <Entry
+            Placeholder="Confirm your password"
+            IsPassword="True"
+            HeightRequest="50"
+            BackgroundColor="#F5F5F5"/>
+
+        <!-- Create Account Button -->
+        <Button
+            Text="Create Account"
+            BackgroundColor="#4A90E2"
+            TextColor="White"
+            FontSize="18"
+            HeightRequest="55"
+            CornerRadius="28"
+            Margin="0,30,0,20"/>
+
+        <!-- Login Link -->
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            Spacing="5">
+
+            <Label
+                Text="Already have an account?"
+                TextColor="Gray"
+                FontSize="14"/>
+
+            <Label
+                Text="Log In"
+                TextColor="#4A90E2"
+                FontAttributes="Bold"
+                FontSize="14">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>

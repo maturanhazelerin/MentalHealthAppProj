@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.LoginPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20">
+
+        <!-- Back Button -->
+        <Button
+            Text="←"
+            FontSize="24"
+            BackgroundColor="Transparent"
+            TextColor="#4A90E2"
+            HorizontalOptions="Start"
+            Clicked="OnBackClicked"/>
+
+        <!-- Title -->
+        <Label
+            Text="Welcome Back!"
+            FontSize="32"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"
+            HorizontalOptions="Center" />
+
+        <!-- Subtitle -->
+        <Label
+            Text="We're glad to see you again."
+            FontSize="16"
+            TextColor="Gray"
+            HorizontalOptions="Center" />
+
+        <!-- Email -->
+        <Label
+            Text="Email"
+            FontAttributes="Bold"
+            FontSize="16"
+            TextColor="Black" />
+
+        <Entry
+            Placeholder="Enter your email"
+            Keyboard="Email"
+            HeightRequest="50"
+            BackgroundColor="#F5F5F5"
+            Margin="0,0,0,10" />
+
+        <!-- Password -->
+        <Label
+            Text="Password"
+            FontAttributes="Bold"
+            FontSize="16"
+            TextColor="Black" />
+
+        <Entry
+            Placeholder="Enter your password"
+            IsPassword="True"
+            HeightRequest="50"
+            BackgroundColor="#F5F5F5" />
+
+        <Button
+            Text="Log In"
+            BackgroundColor="#4A90E2"
+            TextColor="White"
+            FontSize="18"
+            HeightRequest="55"
+            CornerRadius="28"
+            Margin="0,30,0,20"/>
+
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            Spacing="5">
+
+                    <Label
+                Text="Don't have an account?"
+                TextColor="Gray"
+                FontSize="14"/>
+
+                    <Label
+                Text="Sign Up"
+                TextColor="#4A90E2"
+                FontAttributes="Bold"
+                FontSize="14">
+
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSignUpTapped"/>
+                </Label.GestureRecognizers>
+
+            </Label>
+
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.NotificationsPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20">
+
+
+            <!-- Title -->
+
+            <Label
+                Text="🔔 Notifications"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#4A90E2"/>
+
+
+            <!-- Mood Reminder -->
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <VerticalStackLayout>
+
+                        <Label
+                            Text="😊 Mood Reminder"
+                            FontSize="18"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Text="Receive reminders to check your mood."
+                            TextColor="Gray"/>
+
+                    </VerticalStackLayout>
+
+
+                    <Switch
+                        x:Name="MoodSwitch"
+                        Grid.Column="1"/>
+
+                </Grid>
+
+            </Frame>
+
+
+
+            <!-- Journal Reminder -->
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <VerticalStackLayout>
+
+                        <Label
+                            Text="📝 Journal Reminder"
+                            FontSize="18"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Text="Get reminded to write your journal."
+                            TextColor="Gray"/>
+
+                    </VerticalStackLayout>
+
+
+                    <Switch
+                        x:Name="JournalSwitch"
+                        Grid.Column="1"/>
+
+                </Grid>
+
+            </Frame>
+
+
+
+            <!-- Coping Reminder -->
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <VerticalStackLayout>
+
+                        <Label
+                            Text="🧘 Coping Reminder"
+                            FontSize="18"
+                            FontAttributes="Bold"/>
+
+                        <Label
+                            Text="Receive coping activity suggestions."
+                            TextColor="Gray"/>
+
+                    </VerticalStackLayout>
+
+
+                    <Switch
+                        x:Name="CopingSwitch"
+                        Grid.Column="1"/>
+
+                </Grid>
+
+            </Frame>
+
+
+
+            <!-- Time -->
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="⏰ Reminder Time"
+                        FontSize="18"
+                        FontAttributes="Bold"/>
+
+
+                    <TimePicker
+                        x:Name="ReminderTime"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+
+
+            <!-- Save -->
+
+            <Button
+                Text="Save Notification Settings"
+                BackgroundColor="#4A90E2"
+                TextColor="White"
+                CornerRadius="15"
+                Clicked="SaveNotificationsClicked"/>
+
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

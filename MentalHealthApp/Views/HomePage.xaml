@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.HomePage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="25,55,25,25"
+            Spacing="20">
+
+            <!-- Greeting -->
+            <Label
+                Text="Hi, User! 👋"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="Black"/>
+
+            <!-- Search Bar -->
+            <SearchBar
+                Placeholder="Search..."
+                HeightRequest="50"
+                Margin="0,-5,0,5"
+                BackgroundColor="#F5F5F5"/>
+
+            <!-- Mood Question -->
+            <Label
+                Text="How do you feel today?"
+                FontSize="22"
+                FontAttributes="Bold"
+                Margin="0,5,0,0"/>
+
+            <!-- Mood Buttons -->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="12">
+
+                <Button
+                    Text="😊"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"/>
+
+                <Button
+                    Text="😢"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"/>
+
+                <Button
+                    Text="😠"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"/>
+
+                <Button
+                    Text="😐"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"/>
+
+                <Button
+                    Text="😰"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"/>
+
+            </HorizontalStackLayout>
+
+            <!-- Feature Cards -->
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="15"
+                RowSpacing="15"
+                Margin="0,10,0,0">
+
+                <!-- Journal -->
+                <Frame
+    Grid.Row="0"
+    Grid.Column="0"
+    CornerRadius="18"
+    Padding="18"
+    BackgroundColor="#F7FAFF"
+    BorderColor="#D6E8FF"
+    HasShadow="True">
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoToJournal"/>
+                    </Frame.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="📖" FontSize="30"/>
+                        <Label
+            Text="Journal"
+            FontSize="18"
+            FontAttributes="Bold"/>
+                        <Label
+            Text="Write your thoughts"
+            FontSize="13"
+            TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- Insights -->
+                <Frame
+    Grid.Row="0"
+    Grid.Column="1"
+    CornerRadius="18"
+    Padding="18"
+    BackgroundColor="#F7FAFF"
+    BorderColor="#D6E8FF"
+    HasShadow="True">
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoToInsights"/>
+                    </Frame.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="📊" FontSize="30"/>
+                        <Label
+            Text="Insights"
+            FontSize="18"
+            FontAttributes="Bold"/>
+                        <Label
+            Text="View your mood trends"
+            FontSize="13"
+            TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                </Frame>
+                <!-- Coping Tools -->
+                <Frame
+    Grid.Row="1"
+    Grid.Column="0"
+    CornerRadius="18"
+    Padding="18"
+    BackgroundColor="#F7FAFF"
+    BorderColor="#D6E8FF"
+    HasShadow="True">
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoToCopingTools"/>
+                    </Frame.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="🌿" FontSize="30"/>
+                        <Label Text="Coping Tools"
+               FontSize="18"
+               FontAttributes="Bold"/>
+                        <Label Text="Relax and recharge"
+               FontSize="13"
+               TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- Crisis Plan -->
+                <Frame
+    Grid.Row="1"
+    Grid.Column="1"
+    CornerRadius="18"
+    Padding="18"
+    BackgroundColor="#F7FAFF"
+    BorderColor="#D6E8FF"
+    HasShadow="True">
+
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoToCrisisPlan"/>
+                    </Frame.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="🛟" FontSize="30"/>
+                        <Label
+            Text="Crisis Plan"
+            FontSize="18"
+            FontAttributes="Bold"/>
+                        <Label
+            Text="Prepare for difficult moments"
+            FontSize="13"
+            TextColor="Gray"/>
+                    </VerticalStackLayout>
+
+                </Frame>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

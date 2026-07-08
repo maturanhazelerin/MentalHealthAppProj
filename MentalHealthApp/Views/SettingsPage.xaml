@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.SettingsPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout
+        Padding="25"
+        Spacing="20">
+
+
+        <!-- Title -->
+
+        <Label
+            Text="⚙️ Settings"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"/>
+
+
+        <!-- App Information -->
+
+        <Frame
+            CornerRadius="18"
+            Padding="18"
+            BackgroundColor="#F7FAFF"
+            BorderColor="#D6E8FF">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label
+                    Text="ℹ️ App Information"
+                    FontSize="18"
+                    FontAttributes="Bold"/>
+
+                <Label
+                    Text="Mental Health App helps users monitor moods, write journal entries, create crisis plans, and access coping tools."
+                    TextColor="Gray"/>
+
+                <Label
+                    Text="Version 1.0"
+                    TextColor="Gray"/>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+
+
+        <!-- Delete Account -->
+
+        <Frame
+            CornerRadius="18"
+            Padding="18"
+            BackgroundColor="#FFF5F5"
+            BorderColor="#FFD6D6">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label
+                    Text="🗑 Delete Account"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="Red"/>
+
+                <Label
+                    Text="Permanently remove your account and stored data."
+                    TextColor="Gray"/>
+
+
+                <Button
+                    Text="Delete Account"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    CornerRadius="15"
+                    Clicked="DeleteAccountClicked"/>
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+
+
+        <!-- Logout -->
+
+        <Button
+            Text="Logout"
+            BackgroundColor="#4A90E2"
+            TextColor="White"
+            CornerRadius="15"
+            Clicked="LogoutClicked"/>
+
+
+    </VerticalStackLayout>
+
+</ContentPage>

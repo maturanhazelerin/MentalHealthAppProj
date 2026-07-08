@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.CalendarPage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="20">
+
+
+            <!-- Title -->
+
+            <Label
+                Text="📅 Mood Calendar"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#4A90E2"/>
+
+
+
+            <!-- Year -->
+
+            <Label
+                Text="2026"
+                FontSize="22"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+
+
+            <!-- Whole Year Calendar -->
+
+            <VerticalStackLayout
+                x:Name="YearCalendar"
+                Spacing="25">
+
+
+                <!-- Months will be generated here -->
+
+            </VerticalStackLayout>
+
+
+
+            <!-- Selected Date Info -->
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <VerticalStackLayout
+                    Spacing="10">
+
+
+                    <Label
+                        Text="Selected Date"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#4A90E2"/>
+
+
+                    <Label
+                        x:Name="SelectedDateLabel"
+                        Text="Select a date"/>
+
+
+                    <Label
+                        Text="Mood"
+                        FontAttributes="Bold"/>
+
+
+                    <Label
+                        x:Name="MoodLabel"
+                        Text=""/>
+
+
+                    <Label
+                        Text="Note"
+                        FontAttributes="Bold"/>
+
+
+                    <Label
+                        x:Name="NoteLabel"
+                        Text=""/>
+
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
