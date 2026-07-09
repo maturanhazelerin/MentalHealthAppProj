@@ -39,46 +39,96 @@
                 Spacing="12">
 
                 <Button
-                    Text="😊"
-                    FontSize="24"
-                    WidthRequest="55"
-                    HeightRequest="55"
-                    CornerRadius="28"
-                    BackgroundColor="#EAF3FF"/>
+    Text="😊"
+    FontSize="24"
+    WidthRequest="55"
+    HeightRequest="55"
+    CornerRadius="28"
+    BackgroundColor="#EAF3FF"
+    Clicked="MoodClicked"/>
 
                 <Button
-                    Text="😢"
-                    FontSize="24"
-                    WidthRequest="55"
-                    HeightRequest="55"
-                    CornerRadius="28"
-                    BackgroundColor="#EAF3FF"/>
+    Text="😢"
+    FontSize="24"
+    WidthRequest="55"
+    HeightRequest="55"
+    CornerRadius="28"
+    BackgroundColor="#EAF3FF"
+    Clicked="MoodClicked"/>
 
                 <Button
-                    Text="😠"
-                    FontSize="24"
-                    WidthRequest="55"
-                    HeightRequest="55"
-                    CornerRadius="28"
-                    BackgroundColor="#EAF3FF"/>
+    Text="😠"
+    FontSize="24"
+    WidthRequest="55"
+    HeightRequest="55"
+    CornerRadius="28"
+    BackgroundColor="#EAF3FF"
+    Clicked="MoodClicked"/>
 
                 <Button
-                    Text="😐"
-                    FontSize="24"
-                    WidthRequest="55"
-                    HeightRequest="55"
-                    CornerRadius="28"
-                    BackgroundColor="#EAF3FF"/>
+    Text="😐"
+    FontSize="24"
+    WidthRequest="55"
+    HeightRequest="55"
+    CornerRadius="28"
+    BackgroundColor="#EAF3FF"
+    Clicked="MoodClicked"/>
 
                 <Button
-                    Text="😰"
-                    FontSize="24"
-                    WidthRequest="55"
-                    HeightRequest="55"
-                    CornerRadius="28"
-                    BackgroundColor="#EAF3FF"/>
+    Text="😰"
+    FontSize="24"
+    WidthRequest="55"
+    HeightRequest="55"
+    CornerRadius="28"
+    BackgroundColor="#EAF3FF"
+    Clicked="MoodClicked"/>
 
             </HorizontalStackLayout>
+
+            <Frame
+    x:Name="MoodNoteFrame"
+    IsVisible="False"
+    CornerRadius="18"
+    Padding="18"
+    BackgroundColor="#F7FAFF"
+    BorderColor="#D6E8FF">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+            x:Name="SelectedMoodLabel"
+            Text="Mood"
+            FontSize="20"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"/>
+
+                    <Editor
+            x:Name="MoodNoteEditor"
+            Placeholder="Write an optional note..."
+            AutoSize="TextChanges"
+            HeightRequest="100"/>
+
+                    <HorizontalStackLayout
+            HorizontalOptions="Center"
+            Spacing="15">
+
+                        <Button
+                Text="Cancel"
+                BackgroundColor="LightGray"
+                TextColor="Black"
+                Clicked="CancelMoodClicked"/>
+
+                        <Button
+                Text="Save"
+                BackgroundColor="#4A90E2"
+                TextColor="White"
+                Clicked="SaveMoodClicked"/>
+
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Frame>
 
             <!-- Feature Cards -->
             <Grid

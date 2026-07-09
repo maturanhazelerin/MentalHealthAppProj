@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.StretchingPage"
+    BackgroundColor="White"
+    Title="Stretching">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20">
+
+            <Label
+                Text="🤸 Stretching"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#4A90E2"/>
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Simple Relaxing Stretches"
+                        FontSize="22"
+                        FontAttributes="Bold"/>
+
+                    <Label Text="🧍 Neck Stretch" />
+                    <Label Text="• Slowly tilt your head to each side." />
+                    <Label Text="• Hold for 15 seconds on each side." />
+
+                    <Label Text="💪 Shoulder Rolls" />
+                    <Label Text="• Roll your shoulders forward 10 times." />
+                    <Label Text="• Roll them backward 10 times." />
+
+                    <Label Text="🙆 Forward Stretch" />
+                    <Label Text="• Reach toward your toes." />
+                    <Label Text="• Hold for 20 seconds without bouncing." />
+
+                    <Label Text="🌬 Finish with 3 slow, deep breaths." />
+
+                    <Label
+                        Text="💙 Stretching can help reduce muscle tension and promote relaxation."
+                        TextColor="Gray"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

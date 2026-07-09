@@ -7,8 +7,33 @@ public partial class CopingToolsPage : ContentPage
         InitializeComponent();
     }
 
+    // Search (frontend only for now)
     private void OnSearchChanged(object sender, TextChangedEventArgs e)
     {
-        // frontend only for now (we'll activate filtering later)
+        // Filtering will be implemented later
+    }
+
+    // Breathing Exercise
+    private async void BreathingClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new BreathingExercisePage());
+    }
+
+    // Grounding Technique
+    private async void GroundingClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new GroundingTechniquePage());
+    }
+
+    // Stretching
+    private async void StretchingClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new StretchingPage());
+    }
+
+    // Motivational Quotes
+    private async void QuotesClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new MotivationalQuotesPage());
     }
 }

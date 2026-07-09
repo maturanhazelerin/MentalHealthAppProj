@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.BreathingExercisePage"
+    BackgroundColor="White"
+    Title="Breathing Exercise">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20">
+
+            <Label
+                Text="🌬 Breathing Exercise"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#4A90E2"/>
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Box Breathing"
+                        FontSize="22"
+                        FontAttributes="Bold"/>
+
+                    <Label Text="1️⃣ Inhale slowly through your nose for 4 seconds." />
+
+                    <Label Text="2️⃣ Hold your breath for 4 seconds." />
+
+                    <Label Text="3️⃣ Exhale slowly through your mouth for 4 seconds." />
+
+                    <Label Text="4️⃣ Hold again for 4 seconds." />
+
+                    <Label Text="🔁 Repeat this cycle 5–10 times until you feel calmer."
+                           TextColor="Gray"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

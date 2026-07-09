@@ -52,30 +52,29 @@
         <!-- Delete Account -->
 
         <Frame
-            CornerRadius="18"
-            Padding="18"
-            BackgroundColor="#FFF5F5"
-            BorderColor="#FFD6D6">
+    CornerRadius="18"
+    Padding="18"
+    BackgroundColor="#F7FAFF"
+    BorderColor="#D6E8FF">
 
             <VerticalStackLayout Spacing="10">
 
                 <Label
-                    Text="🗑 Delete Account"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    TextColor="Red"/>
+            Text="🗑 Delete Account"
+            FontSize="18"
+            FontAttributes="Bold"
+            TextColor="#4A90E2"/>
 
                 <Label
-                    Text="Permanently remove your account and stored data."
-                    TextColor="Gray"/>
-
+            Text="Permanently remove your account and stored data."
+            TextColor="Gray"/>
 
                 <Button
-                    Text="Delete Account"
-                    BackgroundColor="Red"
-                    TextColor="White"
-                    CornerRadius="15"
-                    Clicked="DeleteAccountClicked"/>
+            Text="Delete Account"
+            BackgroundColor="#4A90E2"
+            TextColor="White"
+            CornerRadius="15"
+            Clicked="DeleteAccountClicked"/>
 
             </VerticalStackLayout>
 
