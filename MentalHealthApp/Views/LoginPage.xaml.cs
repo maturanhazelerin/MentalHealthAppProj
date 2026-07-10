@@ -1,10 +1,13 @@
+using MentalHealthApp.ViewModels;
+
 namespace MentalHealthApp.Views;
 
 public partial class LoginPage : ContentPage
 {
-    public LoginPage()
+    public LoginPage(LoginViewModel viewModel)
     {
         InitializeComponent();
+        BindingContext = viewModel;
     }
 
     private async void OnBackClicked(object sender, EventArgs e)

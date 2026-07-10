@@ -4,6 +4,8 @@ namespace MentalHealthApp.Views;
 
 public partial class HomePage : ContentPage
 {
+    private string selectedMood = "";
+
     public HomePage()
     {
         InitializeComponent();
@@ -31,5 +33,41 @@ public partial class HomePage : ContentPage
     private async void GoToCrisisPlan(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new CrisisPlanPage());
+    }
+
+    // Mood button clicked
+    private void MoodClicked(object sender, EventArgs e)
+    {
+        Button button = (Button)sender;
+
+        selectedMood = button.Text;
+
+        SelectedMoodLabel.Text = $"Selected Mood: {selectedMood}";
+        MoodNoteEditor.Text = "";
+
+        MoodNoteFrame.IsVisible = true;
+    }
+
+    // Cancel button
+    private void CancelMoodClicked(object sender, EventArgs e)
+    {
+        MoodNoteFrame.IsVisible = false;
+        MoodNoteEditor.Text = "";
+    }
+
+    // Save button
+    private async void SaveMoodClicked(object sender, EventArgs e)
+    {
+        string note = MoodNoteEditor.Text ?? "";
+
+        // Backend will save the mood, date, and note here later.
+
+        await DisplayAlert(
+            "Mood Saved",
+            $"Mood: {selectedMood}\n\nNote: {(string.IsNullOrWhiteSpace(note) ? "None" : note)}",
+            "OK");
+
+        MoodNoteFrame.IsVisible = false;
+        MoodNoteEditor.Text = "";
     }
 }

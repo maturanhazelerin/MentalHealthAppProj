@@ -6,9 +6,12 @@
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="25" Spacing="15">
+    <VerticalStackLayout
+        Padding="25"
+        Spacing="15">
 
         <!-- Title -->
+
         <Label
             Text="🌿 Coping Tools"
             FontSize="28"
@@ -16,54 +19,150 @@
             TextColor="#4A90E2"/>
 
         <!-- Search -->
+
         <SearchBar
             Placeholder="Search coping tools..."
             BackgroundColor="#F5F5F5"
             TextChanged="OnSearchChanged"/>
 
-        <!-- Tools List -->
         <ScrollView>
 
-            <VerticalStackLayout Spacing="12">
+            <VerticalStackLayout
+                Spacing="12">
 
-                <!-- Card 1 -->
-                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
-                    <VerticalStackLayout>
-                        <Label Text="🌬 Breathing Exercise" FontAttributes="Bold" FontSize="18"/>
-                        <Label Text="Slow inhale, hold, and exhale cycles" TextColor="Gray"/>
-                    </VerticalStackLayout>
+                <!-- Breathing -->
+
+                <Frame
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    Padding="15">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout>
+
+                            <Label
+                                Text="🌬 Breathing Exercise"
+                                FontAttributes="Bold"
+                                FontSize="18"/>
+
+                            <Label
+                                Text="Slow inhale, hold, and exhale cycles"
+                                TextColor="Gray"/>
+
+                        </VerticalStackLayout>
+
+                        <Button
+                            Grid.Column="1"
+                            Text=">"
+                            BackgroundColor="Transparent"
+                            TextColor="#4A90E2"
+                            Clicked="BreathingClicked"/>
+
+                    </Grid>
+
                 </Frame>
 
-                <!-- Card 2 -->
-                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
-                    <VerticalStackLayout>
-                        <Label Text="🧠 Grounding Technique" FontAttributes="Bold" FontSize="18"/>
-                        <Label Text="5 things you see, 4 feel, 3 hear..." TextColor="Gray"/>
-                    </VerticalStackLayout>
+
+                <!-- Grounding -->
+
+                <Frame
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    Padding="15">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout>
+
+                            <Label
+                                Text="🧠 Grounding Technique"
+                                FontAttributes="Bold"
+                                FontSize="18"/>
+
+                            <Label
+                                Text="5-4-3-2-1 mindfulness exercise"
+                                TextColor="Gray"/>
+
+                        </VerticalStackLayout>
+
+                        <Button
+                            Grid.Column="1"
+                            Text=">"
+                            BackgroundColor="Transparent"
+                            TextColor="#4A90E2"
+                            Clicked="GroundingClicked"/>
+
+                    </Grid>
+
                 </Frame>
 
-                <!-- Card 3 -->
-                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
-                    <VerticalStackLayout>
-                        <Label Text="🎵 Music Therapy" FontAttributes="Bold" FontSize="18"/>
-                        <Label Text="Listen to calming or focus music" TextColor="Gray"/>
-                    </VerticalStackLayout>
+
+                <!-- Stretching -->
+
+                <Frame
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    Padding="15">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout>
+
+                            <Label
+                                Text="🤸 Stretching"
+                                FontAttributes="Bold"
+                                FontSize="18"/>
+
+                            <Label
+                                Text="Simple stretches to relax your body"
+                                TextColor="Gray"/>
+
+                        </VerticalStackLayout>
+
+                        <Button
+                            Grid.Column="1"
+                            Text=">"
+                            BackgroundColor="Transparent"
+                            TextColor="#4A90E2"
+                            Clicked="StretchingClicked"/>
+
+                    </Grid>
+
                 </Frame>
 
-                <!-- Card 4 -->
-                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
-                    <VerticalStackLayout>
-                        <Label Text="✍ Journaling Prompt" FontAttributes="Bold" FontSize="18"/>
-                        <Label Text="Write what you're feeling right now" TextColor="Gray"/>
-                    </VerticalStackLayout>
-                </Frame>
 
-                <!-- Card 5 -->
-                <Frame BackgroundColor="#F7FAFF" BorderColor="#D6E8FF" Padding="15">
-                    <VerticalStackLayout>
-                        <Label Text="🤸 Stretching" FontAttributes="Bold" FontSize="18"/>
-                        <Label Text="Release tension from your body" TextColor="Gray"/>
-                    </VerticalStackLayout>
+                <!-- Motivation -->
+
+                <Frame
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    Padding="15">
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout>
+
+                            <Label
+                                Text="💙 Motivational Quotes"
+                                FontAttributes="Bold"
+                                FontSize="18"/>
+
+                            <Label
+                                Text="Read uplifting quotes to brighten your day"
+                                TextColor="Gray"/>
+
+                        </VerticalStackLayout>
+
+                        <Button
+                            Grid.Column="1"
+                            Text=">"
+                            BackgroundColor="Transparent"
+                            TextColor="#4A90E2"
+                            Clicked="QuotesClicked"/>
+
+                    </Grid>
+
                 </Frame>
 
             </VerticalStackLayout>

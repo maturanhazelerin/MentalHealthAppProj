@@ -2,97 +2,148 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MentalHealthApp.ViewModels"
     x:Class="MentalHealthApp.Views.LoginPage"
+    x:DataType="vm:LoginViewModel"
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout
-        Padding="30"
-        Spacing="20">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="16">
 
-        <!-- Back Button -->
-        <Button
-            Text="←"
-            FontSize="24"
-            BackgroundColor="Transparent"
-            TextColor="#4A90E2"
-            HorizontalOptions="Start"
-            Clicked="OnBackClicked"/>
-
-        <!-- Title -->
-        <Label
-            Text="Welcome Back!"
-            FontSize="32"
-            FontAttributes="Bold"
-            TextColor="#4A90E2"
-            HorizontalOptions="Center" />
-
-        <!-- Subtitle -->
-        <Label
-            Text="We're glad to see you again."
-            FontSize="16"
-            TextColor="Gray"
-            HorizontalOptions="Center" />
-
-        <!-- Email -->
-        <Label
-            Text="Email"
-            FontAttributes="Bold"
-            FontSize="16"
-            TextColor="Black" />
-
-        <Entry
-            Placeholder="Enter your email"
-            Keyboard="Email"
-            HeightRequest="50"
-            BackgroundColor="#F5F5F5"
-            Margin="0,0,0,10" />
-
-        <!-- Password -->
-        <Label
-            Text="Password"
-            FontAttributes="Bold"
-            FontSize="16"
-            TextColor="Black" />
-
-        <Entry
-            Placeholder="Enter your password"
-            IsPassword="True"
-            HeightRequest="50"
-            BackgroundColor="#F5F5F5" />
-
-        <Button
-            Text="Log In"
-            BackgroundColor="#4A90E2"
-            TextColor="White"
-            FontSize="18"
-            HeightRequest="55"
-            CornerRadius="28"
-            Margin="0,30,0,20"/>
-
-        <HorizontalStackLayout
-            HorizontalOptions="Center"
-            Spacing="5">
-
-                    <Label
-                Text="Don't have an account?"
-                TextColor="Gray"
-                FontSize="14"/>
-
-                    <Label
-                Text="Sign Up"
+            <!-- Back Button -->
+            <Button
+                Text="←"
+                FontSize="24"
+                BackgroundColor="Transparent"
                 TextColor="#4A90E2"
+                HorizontalOptions="Start"
+                Clicked="OnBackClicked"/>
+
+            <!-- Title -->
+            <Label
+                Text="Welcome Back!"
+                FontSize="32"
                 FontAttributes="Bold"
-                FontSize="14">
+                TextColor="#4A90E2"
+                HorizontalOptions="Center"
+                Margin="0,10,0,0"/>
 
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnSignUpTapped"/>
-                </Label.GestureRecognizers>
+            <!-- Subtitle -->
+            <Label
+                Text="We're glad to see you again."
+                FontSize="16"
+                TextColor="Gray"
+                HorizontalOptions="Center"/>
 
-            </Label>
+            <!-- ── Email ────────────────────────────────────────────────── -->
+            <Label
+                Text="Email"
+                FontAttributes="Bold"
+                FontSize="15"
+                TextColor="#333"
+                Margin="0,10,0,0"/>
 
-        </HorizontalStackLayout>
+            <Border
+                StrokeShape="RoundRectangle 10"
+                Stroke="#E0E0E0"
+                BackgroundColor="#F7F7F7"
+                HeightRequest="52"
+                Padding="4,0">
+                <Entry
+                    Placeholder="Enter your email"
+                    Keyboard="Email"
+                    Text="{Binding Email}"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                    VerticalOptions="Center"/>
+            </Border>
 
-    </VerticalStackLayout>
+            <!-- ── Password ────────────────────────────────────────────── -->
+            <Label
+                Text="Password"
+                FontAttributes="Bold"
+                FontSize="15"
+                TextColor="#333"/>
+
+            <Border
+                StrokeShape="RoundRectangle 10"
+                Stroke="#E0E0E0"
+                BackgroundColor="#F7F7F7"
+                HeightRequest="52"
+                Padding="4,0">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry
+                        Grid.Column="0"
+                        Placeholder="Enter your password"
+                        IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InverseBoolConverter}}"
+                        Text="{Binding Password}"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"/>
+                    <Button
+                        Grid.Column="1"
+                        Text="{Binding PasswordToggleText}"
+                        Command="{Binding TogglePasswordVisibilityCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="#4A90E2"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        WidthRequest="56"
+                        VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Error Message -->
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="#E53935"
+                FontSize="13"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding HasError}"
+                Margin="0,4,0,0"/>
+
+            <!-- Activity Indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="#4A90E2"
+                HorizontalOptions="Center"/>
+
+            <!-- Log In Button -->
+            <Button
+                Text="Log In"
+                Command="{Binding LoginCommand}"
+                BackgroundColor="#4A90E2"
+                TextColor="White"
+                FontSize="18"
+                HeightRequest="55"
+                CornerRadius="28"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                Margin="0,10,0,0"/>
+
+            <!-- Sign Up Link -->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="5"
+                Margin="0,8,0,0">
+                <Label
+                    Text="Don't have an account?"
+                    TextColor="Gray"
+                    FontSize="14"/>
+                <Label
+                    Text="Sign Up"
+                    TextColor="#4A90E2"
+                    FontAttributes="Bold"
+                    FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSignUpTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

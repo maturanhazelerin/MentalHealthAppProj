@@ -1,15 +1,15 @@
-﻿using MentalHealthApp.Views;
+using MentalHealthApp.Views;
 
-namespace MentalHealthApp
+namespace MentalHealthApp;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
+        InitializeComponent();
 
-            Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
-            Routing.RegisterRoute(nameof(SignUpPage), typeof(SignUpPage));
-        }
+        // Auth pages are navigated to as modal/stack pages (not in the TabBar)
+        Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
+        Routing.RegisterRoute(nameof(SignUpPage), typeof(SignUpPage));
     }
 }

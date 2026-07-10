@@ -104,7 +104,7 @@
                             Spacing="10">
 
                             <Button
-                                Text="✏ Edit"
+                                Text="Edit"
                                 BackgroundColor="Transparent"
                                 TextColor="#4A90E2"/>
 
@@ -137,7 +137,7 @@
                             Spacing="10">
 
                             <Button
-                                Text="✏ Edit"
+                                Text="Edit"
                                 BackgroundColor="Transparent"
                                 TextColor="#4A90E2"/>
 
@@ -186,7 +186,7 @@
                             Spacing="10">
 
                             <Button
-                                Text="✏ Edit"
+                                Text="Edit"
                                 BackgroundColor="Transparent"
                                 TextColor="#4A90E2"/>
 
@@ -219,7 +219,7 @@
                             Spacing="10">
 
                             <Button
-                                Text="✏ Edit"
+                                Text="Edit"
                                 BackgroundColor="Transparent"
                                 TextColor="#4A90E2"/>
 
@@ -278,7 +278,7 @@
                                 TextColor="Green"/>
 
                             <Button
-                                Text="✏ Edit"
+                                Text="Edit"
                                 BackgroundColor="Transparent"
                                 TextColor="#4A90E2"/>
 
@@ -320,7 +320,7 @@
                                 TextColor="Green"/>
 
                             <Button
-                                Text="✏ Edit"
+                                Text="Edit"
                                 BackgroundColor="Transparent"
                                 TextColor="#4A90E2"/>
 

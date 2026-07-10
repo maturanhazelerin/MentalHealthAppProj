@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.GroundingTechniquePage"
+    BackgroundColor="White"
+    Title="Grounding Technique">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20">
+
+            <Label
+                Text="🧠 Grounding Technique"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#4A90E2"/>
+
+            <Frame
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="5-4-3-2-1 Method"
+                        FontSize="22"
+                        FontAttributes="Bold"/>
+
+                    <Label Text="👀 5 things you can SEE." />
+
+                    <Label Text="✋ 4 things you can TOUCH." />
+
+                    <Label Text="👂 3 things you can HEAR." />
+
+                    <Label Text="👃 2 things you can SMELL." />
+
+                    <Label Text="👅 1 thing you can TASTE." />
+
+                    <Label
+                        Text="💙 This exercise helps bring your focus back to the present moment and reduce feelings of stress or anxiety."
+                        TextColor="Gray"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
