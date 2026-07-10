@@ -21,6 +21,7 @@
         <!-- Search -->
 
         <SearchBar
+            x:Name="SearchBar"
             Placeholder="Search coping tools..."
             BackgroundColor="#F5F5F5"
             TextChanged="OnSearchChanged"/>
@@ -33,6 +34,7 @@
                 <!-- Breathing -->
 
                 <Frame
+                    x:Name="BreathingFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -67,6 +69,7 @@
                 <!-- Grounding -->
 
                 <Frame
+                    x:Name="GroundingFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -101,6 +104,7 @@
                 <!-- Stretching -->
 
                 <Frame
+                    x:Name="StretchingFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -135,6 +139,7 @@
                 <!-- Motivation -->
 
                 <Frame
+                    x:Name="QuotesFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">

@@ -86,77 +86,55 @@
                 x:Name="TriggersSection"
                 Spacing="15">
 
-                <Frame
-                    CornerRadius="18"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF"
-                    Padding="15">
+                <VerticalStackLayout
+                    x:Name="TriggersCollectionView"
+                    Spacing="15">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Frame
+                                CornerRadius="18"
+                                BackgroundColor="#F7FAFF"
+                                BorderColor="#D6E8FF"
+                                Padding="15">
 
-                    <VerticalStackLayout>
+                                <VerticalStackLayout>
 
-                        <Label
-                            Text="📌 School workload"
-                            FontSize="17"
-                            FontAttributes="Bold"/>
+                                    <Label
+                                        Text="{Binding Text, StringFormat='📌 {0}'}"
+                                        FontSize="17"
+                                        FontAttributes="Bold"/>
 
-                        <HorizontalStackLayout
-                            HorizontalOptions="End"
-                            Spacing="10">
+                                    <HorizontalStackLayout
+                                        HorizontalOptions="End"
+                                        Spacing="10">
 
-                            <Button
-                                Text="Edit"
-                                BackgroundColor="Transparent"
-                                TextColor="#4A90E2"/>
+                                        <Button
+                                            Text="Edit"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#4A90E2"
+                                            Clicked="EditTriggerClicked"/>
 
-                            <Button
-                                Text="🗑 Delete"
-                                BackgroundColor="Transparent"
-                                TextColor="Red"/>
+                                        <Button
+                                            Text="🗑 Delete"
+                                            BackgroundColor="Transparent"
+                                            TextColor="Red"
+                                            Clicked="DeleteTriggerClicked"/>
 
-                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
 
-                    </VerticalStackLayout>
+                                </VerticalStackLayout>
 
-                </Frame>
-
-                <Frame
-                    CornerRadius="18"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF"
-                    Padding="15">
-
-                    <VerticalStackLayout>
-
-                        <Label
-                            Text="📌 Crowded places"
-                            FontSize="17"
-                            FontAttributes="Bold"/>
-
-                        <HorizontalStackLayout
-                            HorizontalOptions="End"
-                            Spacing="10">
-
-                            <Button
-                                Text="Edit"
-                                BackgroundColor="Transparent"
-                                TextColor="#4A90E2"/>
-
-                            <Button
-                                Text="🗑 Delete"
-                                BackgroundColor="Transparent"
-                                TextColor="Red"/>
-
-                        </HorizontalStackLayout>
-
-                    </VerticalStackLayout>
-
-                </Frame>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
 
                 <Button
                     Text="+ Add Trigger"
                     BackgroundColor="#4A90E2"
                     TextColor="White"
-                    CornerRadius="15"/>
+                    CornerRadius="15"
+                    Clicked="AddTriggerClicked"/>
 
             </VerticalStackLayout>
 
@@ -168,77 +146,56 @@
                 x:Name="StrategiesSection"
                 IsVisible="False"
                 Spacing="15">
-                <Frame
-                    CornerRadius="18"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF"
-                    Padding="15">
 
-                    <VerticalStackLayout>
+                <VerticalStackLayout
+                    x:Name="StrategiesCollectionView"
+                    Spacing="15">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Frame
+                                CornerRadius="18"
+                                BackgroundColor="#F7FAFF"
+                                BorderColor="#D6E8FF"
+                                Padding="15">
 
-                        <Label
-                            Text="🌿 Deep breathing"
-                            FontSize="17"
-                            FontAttributes="Bold"/>
+                                <VerticalStackLayout>
 
-                        <HorizontalStackLayout
-                            HorizontalOptions="End"
-                            Spacing="10">
+                                    <Label
+                                        Text="{Binding Text, StringFormat='🌿 {0}'}"
+                                        FontSize="17"
+                                        FontAttributes="Bold"/>
 
-                            <Button
-                                Text="Edit"
-                                BackgroundColor="Transparent"
-                                TextColor="#4A90E2"/>
+                                    <HorizontalStackLayout
+                                        HorizontalOptions="End"
+                                        Spacing="10">
 
-                            <Button
-                                Text="🗑 Delete"
-                                BackgroundColor="Transparent"
-                                TextColor="Red"/>
+                                        <Button
+                                            Text="Edit"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#4A90E2"
+                                            Clicked="EditStrategyClicked"/>
 
-                        </HorizontalStackLayout>
+                                        <Button
+                                            Text="🗑 Delete"
+                                            BackgroundColor="Transparent"
+                                            TextColor="Red"
+                                            Clicked="DeleteStrategyClicked"/>
 
-                    </VerticalStackLayout>
+                                    </HorizontalStackLayout>
 
-                </Frame>
+                                </VerticalStackLayout>
 
-                <Frame
-                    CornerRadius="18"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF"
-                    Padding="15">
-
-                    <VerticalStackLayout>
-
-                        <Label
-                            Text="🌿 Listen to music"
-                            FontSize="17"
-                            FontAttributes="Bold"/>
-
-                        <HorizontalStackLayout
-                            HorizontalOptions="End"
-                            Spacing="10">
-
-                            <Button
-                                Text="Edit"
-                                BackgroundColor="Transparent"
-                                TextColor="#4A90E2"/>
-
-                            <Button
-                                Text="🗑 Delete"
-                                BackgroundColor="Transparent"
-                                TextColor="Red"/>
-
-                        </HorizontalStackLayout>
-
-                    </VerticalStackLayout>
-
-                </Frame>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
 
                 <Button
                     Text="+ Add Strategy"
                     BackgroundColor="#4A90E2"
                     TextColor="White"
-                    CornerRadius="15"/>
+                    CornerRadius="15"
+                    Clicked="AddStrategyClicked"/>
 
             </VerticalStackLayout>
 
@@ -251,95 +208,65 @@
                 IsVisible="False"
                 Spacing="15">
 
-                <Frame
-                    CornerRadius="18"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF"
-                    Padding="15">
+                <VerticalStackLayout
+                    x:Name="ContactsCollectionView"
+                    Spacing="15">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Frame
+                                CornerRadius="18"
+                                BackgroundColor="#F7FAFF"
+                                BorderColor="#D6E8FF"
+                                Padding="15">
 
-                    <VerticalStackLayout Spacing="8">
+                                <VerticalStackLayout Spacing="8">
 
-                        <Label
-                            Text="👤 Mom"
-                            FontSize="18"
-                            FontAttributes="Bold"/>
+                                    <Label
+                                        Text="{Binding Name, StringFormat='👤 {0}'}"
+                                        FontSize="18"
+                                        FontAttributes="Bold"/>
 
-                        <Label
-                            Text="09123456789"
-                            TextColor="Gray"/>
+                                    <Label
+                                        Text="{Binding Phone}"
+                                        TextColor="Gray"/>
 
-                        <HorizontalStackLayout
-                            HorizontalOptions="End"
-                            Spacing="8">
+                                    <HorizontalStackLayout
+                                        HorizontalOptions="End"
+                                        Spacing="8">
 
-                            <Button
-                                Text="📞 Call"
-                                BackgroundColor="Transparent"
-                                TextColor="Green"/>
+                                        <Button
+                                            Text="📞 Call"
+                                            BackgroundColor="Transparent"
+                                            TextColor="Green"
+                                            Clicked="CallContactClicked"/>
 
-                            <Button
-                                Text="Edit"
-                                BackgroundColor="Transparent"
-                                TextColor="#4A90E2"/>
+                                        <Button
+                                            Text="Edit"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#4A90E2"
+                                            Clicked="EditContactClicked"/>
 
-                            <Button
-                                Text="🗑 Delete"
-                                BackgroundColor="Transparent"
-                                TextColor="Red"/>
+                                        <Button
+                                            Text="🗑 Delete"
+                                            BackgroundColor="Transparent"
+                                            TextColor="Red"
+                                            Clicked="DeleteContactClicked"/>
 
-                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
 
-                    </VerticalStackLayout>
+                                </VerticalStackLayout>
 
-                </Frame>
-
-                <Frame
-                    CornerRadius="18"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF"
-                    Padding="15">
-
-                    <VerticalStackLayout Spacing="8">
-
-                        <Label
-                            Text="👤 Best Friend"
-                            FontSize="18"
-                            FontAttributes="Bold"/>
-
-                        <Label
-                            Text="09987654321"
-                            TextColor="Gray"/>
-
-                        <HorizontalStackLayout
-                            HorizontalOptions="End"
-                            Spacing="8">
-
-                            <Button
-                                Text="📞 Call"
-                                BackgroundColor="Transparent"
-                                TextColor="Green"/>
-
-                            <Button
-                                Text="Edit"
-                                BackgroundColor="Transparent"
-                                TextColor="#4A90E2"/>
-
-                            <Button
-                                Text="🗑 Delete"
-                                BackgroundColor="Transparent"
-                                TextColor="Red"/>
-
-                        </HorizontalStackLayout>
-
-                    </VerticalStackLayout>
-
-                </Frame>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
 
                 <Button
                     Text="+ Add Contact"
                     BackgroundColor="#4A90E2"
                     TextColor="White"
-                    CornerRadius="15"/>
+                    CornerRadius="15"
+                    Clicked="AddContactClicked"/>
 
             </VerticalStackLayout>
 
