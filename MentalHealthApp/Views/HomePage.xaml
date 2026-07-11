@@ -2,6 +2,7 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MentalHealthApp.ViewModels"
     x:Class="MentalHealthApp.Views.HomePage"
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
@@ -31,6 +32,7 @@
                 Text="How do you feel today?"
                 FontSize="22"
                 FontAttributes="Bold"
+                TextColor="Black"
                 Margin="0,5,0,0"/>
 
             <!-- Mood Buttons -->
@@ -39,90 +41,97 @@
                 Spacing="12">
 
                 <Button
-    Text="😊"
-    FontSize="24"
-    WidthRequest="55"
-    HeightRequest="55"
-    CornerRadius="28"
-    BackgroundColor="#EAF3FF"
-    Clicked="MoodClicked"/>
+                    Text="😊"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"
+                    Command="{Binding SelectMoodCommand}"
+                    CommandParameter="😊"/>      
 
                 <Button
-    Text="😢"
-    FontSize="24"
-    WidthRequest="55"
-    HeightRequest="55"
-    CornerRadius="28"
-    BackgroundColor="#EAF3FF"
-    Clicked="MoodClicked"/>
+                    Text="😢"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"
+                    Command="{Binding SelectMoodCommand}"
+                    CommandParameter="😢"/>
 
                 <Button
-    Text="😠"
-    FontSize="24"
-    WidthRequest="55"
-    HeightRequest="55"
-    CornerRadius="28"
-    BackgroundColor="#EAF3FF"
-    Clicked="MoodClicked"/>
+                    Text="😠"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"
+                    Command="{Binding SelectMoodCommand}"
+                    CommandParameter="😠"/>
 
                 <Button
-    Text="😐"
-    FontSize="24"
-    WidthRequest="55"
-    HeightRequest="55"
-    CornerRadius="28"
-    BackgroundColor="#EAF3FF"
-    Clicked="MoodClicked"/>
+                    Text="😐"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"
+                    Command="{Binding SelectMoodCommand}"
+                    CommandParameter="😐"/>
 
                 <Button
-    Text="😰"
-    FontSize="24"
-    WidthRequest="55"
-    HeightRequest="55"
-    CornerRadius="28"
-    BackgroundColor="#EAF3FF"
-    Clicked="MoodClicked"/>
+                    Text="😰"
+                    FontSize="24"
+                    WidthRequest="55"
+                    HeightRequest="55"
+                    CornerRadius="28"
+                    BackgroundColor="#EAF3FF"
+                    Command="{Binding SelectMoodCommand}"
+                    CommandParameter="😰"/>
 
             </HorizontalStackLayout>
 
             <Frame
-    x:Name="MoodNoteFrame"
-    IsVisible="False"
-    CornerRadius="18"
-    Padding="18"
-    BackgroundColor="#F7FAFF"
-    BorderColor="#D6E8FF">
+                x:Name="MoodNoteFrame"
+                IsVisible="{Binding IsMoodNoteVisible}"
+                CornerRadius="18"
+                Padding="18"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
 
                 <VerticalStackLayout Spacing="12">
 
                     <Label
-            x:Name="SelectedMoodLabel"
-            Text="Mood"
-            FontSize="20"
-            FontAttributes="Bold"
-            HorizontalOptions="Center"/>
-
+                        Text="{Binding SelectedMood, StringFormat='Selected Mood: {0}'}"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalOptions="Center"/>
+                    
+                    <!-- Entry -->
                     <Editor
-            x:Name="MoodNoteEditor"
-            Placeholder="Write an optional note..."
-            AutoSize="TextChanges"
-            HeightRequest="100"/>
+                        Text="{Binding NoteText}"
+                        Placeholder="Write an optional note..."
+                        AutoSize="TextChanges"
+                        TextColor="Black"
+                        HeightRequest="100"/>
 
                     <HorizontalStackLayout
-            HorizontalOptions="Center"
-            Spacing="15">
+                        HorizontalOptions="Center"
+                        Spacing="15">
 
                         <Button
-                Text="Cancel"
-                BackgroundColor="LightGray"
-                TextColor="Black"
-                Clicked="CancelMoodClicked"/>
+                            Text="Cancel"
+                            BackgroundColor="LightGray"
+                            TextColor="Black"
+                            Command="{Binding CancelMoodCommand}"/>
 
                         <Button
-                Text="Save"
-                BackgroundColor="#4A90E2"
-                TextColor="White"
-                Clicked="SaveMoodClicked"/>
+                            Text="Save"
+                            BackgroundColor="#4A90E2"
+                            TextColor="White"
+                            Command="{Binding SaveMoodCommand}"/>   
 
                     </HorizontalStackLayout>
 
@@ -140,13 +149,13 @@
 
                 <!-- Journal -->
                 <Frame
-    Grid.Row="0"
-    Grid.Column="0"
-    CornerRadius="18"
-    Padding="18"
-    BackgroundColor="#F7FAFF"
-    BorderColor="#D6E8FF"
-    HasShadow="True">
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    CornerRadius="18"
+                    Padding="18"
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    HasShadow="True">
 
                     <Frame.GestureRecognizers>
                         <TapGestureRecognizer Tapped="GoToJournal"/>
@@ -155,26 +164,27 @@
                     <VerticalStackLayout Spacing="6">
                         <Label Text="📖" FontSize="30"/>
                         <Label
-            Text="Journal"
-            FontSize="18"
-            FontAttributes="Bold"/>
+                            Text="Journal"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black"/>
                         <Label
-            Text="Write your thoughts"
-            FontSize="13"
-            TextColor="Gray"/>
+                            Text="Write your thoughts"
+                            FontSize="13"
+                            TextColor="Gray"/>
                     </VerticalStackLayout>
 
                 </Frame>
 
                 <!-- Insights -->
                 <Frame
-    Grid.Row="0"
-    Grid.Column="1"
-    CornerRadius="18"
-    Padding="18"
-    BackgroundColor="#F7FAFF"
-    BorderColor="#D6E8FF"
-    HasShadow="True">
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    CornerRadius="18"
+                    Padding="18"
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    HasShadow="True">
 
                     <Frame.GestureRecognizers>
                         <TapGestureRecognizer Tapped="GoToInsights"/>
@@ -183,25 +193,26 @@
                     <VerticalStackLayout Spacing="6">
                         <Label Text="📊" FontSize="30"/>
                         <Label
-            Text="Insights"
-            FontSize="18"
-            FontAttributes="Bold"/>
+                            Text="Insights"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black"/>
                         <Label
-            Text="View your mood trends"
-            FontSize="13"
-            TextColor="Gray"/>
+                            Text="View your mood trends"
+                            FontSize="13"
+                            TextColor="Gray"/>
                     </VerticalStackLayout>
 
                 </Frame>
                 <!-- Coping Tools -->
                 <Frame
-    Grid.Row="1"
-    Grid.Column="0"
-    CornerRadius="18"
-    Padding="18"
-    BackgroundColor="#F7FAFF"
-    BorderColor="#D6E8FF"
-    HasShadow="True">
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    CornerRadius="18"
+                    Padding="18"
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    HasShadow="True">
 
                     <Frame.GestureRecognizers>
                         <TapGestureRecognizer Tapped="GoToCopingTools"/>
@@ -210,24 +221,25 @@
                     <VerticalStackLayout Spacing="6">
                         <Label Text="🌿" FontSize="30"/>
                         <Label Text="Coping Tools"
-               FontSize="18"
-               FontAttributes="Bold"/>
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
                         <Label Text="Relax and recharge"
-               FontSize="13"
-               TextColor="Gray"/>
+                               FontSize="13"
+                               TextColor="Gray"/>
                     </VerticalStackLayout>
 
                 </Frame>
 
                 <!-- Crisis Plan -->
                 <Frame
-    Grid.Row="1"
-    Grid.Column="1"
-    CornerRadius="18"
-    Padding="18"
-    BackgroundColor="#F7FAFF"
-    BorderColor="#D6E8FF"
-    HasShadow="True">
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    CornerRadius="18"
+                    Padding="18"
+                    BackgroundColor="#F7FAFF"
+                    BorderColor="#D6E8FF"
+                    HasShadow="True">
 
                     <Frame.GestureRecognizers>
                         <TapGestureRecognizer Tapped="GoToCrisisPlan"/>
@@ -236,13 +248,14 @@
                     <VerticalStackLayout Spacing="6">
                         <Label Text="🛟" FontSize="30"/>
                         <Label
-            Text="Crisis Plan"
-            FontSize="18"
-            FontAttributes="Bold"/>
+                            Text="Crisis Plan"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="Black"/>
                         <Label
-            Text="Prepare for difficult moments"
-            FontSize="13"
-            TextColor="Gray"/>
+                            Text="Prepare for difficult moments"
+                            FontSize="13"
+                            TextColor="Gray"/>
                     </VerticalStackLayout>
 
                 </Frame>
