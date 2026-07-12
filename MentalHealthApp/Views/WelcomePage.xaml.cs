@@ -12,15 +12,9 @@ public partial class WelcomePage : ContentPage
         _authService = authService;
     }
 
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
-
-        // If a session was restored from SecureStorage, skip welcome flow and go straight to app
-        if (_authService.CurrentSession != null)
-        {
-            await Shell.Current.GoToAsync("//main");
-        }
     }
 
     private async void OnLoginClicked(object sender, EventArgs e)

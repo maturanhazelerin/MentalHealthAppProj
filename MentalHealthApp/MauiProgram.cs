@@ -27,8 +27,7 @@ namespace MentalHealthApp
                 var options = new SupabaseOptions
                 {
                     AutoRefreshToken    = true,
-                    AutoConnectRealtime = false,
-                    SessionHandler      = new SupabaseSessionHandler()
+                    AutoConnectRealtime = false
                 };
                 return new Supabase.Client(SupabaseConfig.Url, SupabaseConfig.AnonKey, options);
             });

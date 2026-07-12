@@ -24,7 +24,11 @@ public partial class CrisisPlanPage : ContentPage
         BindableLayout.SetItemsSource(TriggersCollectionView, _triggers);
         BindableLayout.SetItemsSource(StrategiesCollectionView, _strategies);
         BindableLayout.SetItemsSource(ContactsCollectionView, _contacts);
+    }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
         LoadTriggers();
         LoadStrategies();
         LoadContacts();

@@ -37,6 +37,25 @@ public class SupabaseAuthService : IAuthService
     /// <inheritdoc/>
     public async Task<bool> DeleteAccountAsync()
     {
+        var userId = _client.Auth.CurrentUser?.Id;
+        if (!string.IsNullOrEmpty(userId))
+        {
+            try
+            {
+                // Delete user data client-side before deleting the auth account (uses current authenticated context)
+                // This prevents foreign key constraints from blocking the deletion of the auth account.
+                await _client.From<MentalHealthApp.Models.Trigger>().Where(x => x.UserId == userId).Delete();
+                await _client.From<MentalHealthApp.Models.Strategy>().Where(x => x.UserId == userId).Delete();
+                await _client.From<MentalHealthApp.Models.Contact>().Where(x => x.UserId == userId).Delete();
+                await _client.From<MentalHealthApp.Models.MoodEntry>().Where(x => x.UserId == userId).Delete();
+                await _client.From<MentalHealthApp.Models.JournalEntry>().Where(x => x.UserId == userId).Delete();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[Auth:DeleteAccount] Error clearing user data: {ex}");
+            }
+        }
+
         _forceLoggedOut = true;
 
         try
@@ -61,6 +80,31 @@ public class SupabaseAuthService : IAuthService
         }
 
         return true;
+    }
+
+    private static UserSession MapSession(Supabase.Gotrue.Session session) =>
+        new()
+        {
+            UserId      = session.User!.Id ?? string.Empty,
+            Email       = session.User.Email ?? string.Empty,
+            FullName    = GetUserFullName(session.User),
+            AccessToken = session.AccessToken ?? string.Empty,
+        };
+
+    private static string? GetUserFullName(User user)
+    {
+        if (user.UserMetadata == null) return null;
+
+        if (user.UserMetadata.TryGetValue("full_name", out var fullNameObj) && fullNameObj != null)
+            return fullNameObj.ToString();
+
+        if (user.UserMetadata.TryGetValue("display_name", out var displayNameObj) && displayNameObj != null)
+            return displayNameObj.ToString();
+
+        if (user.UserMetadata.TryGetValue("name", out var nameObj) && nameObj != null)
+            return nameObj.ToString();
+
+        return null;
     }
 
 
@@ -115,8 +159,10 @@ public class SupabaseAuthService : IAuthService
             if (string.IsNullOrEmpty(session.AccessToken))
                 return AuthResult.Failure("Account created! Please check your email to confirm your account, then log in.");
 
+            // Explicitly sign in to guarantee the current session is fully loaded into _client.Auth
+            var signInSession = await _client.Auth.SignIn(email, password);
             _forceLoggedOut = false;
-            var userSession = MapSession(session);
+            var userSession = MapSession(signInSession ?? session);
             return AuthResult.Success(userSession);
         }
         catch (GotrueException ex)
@@ -138,17 +184,6 @@ public class SupabaseAuthService : IAuthService
     }
 
     // ── helpers ────────────────────────────────────────────────────────────────
-
-    private static UserSession MapSession(Supabase.Gotrue.Session session) =>
-        new()
-        {
-            UserId      = session.User!.Id ?? string.Empty,
-            Email       = session.User.Email ?? string.Empty,
-            FullName    = session.User.UserMetadata?.TryGetValue("full_name", out var name) == true
-                            ? name?.ToString()
-                            : null,
-            AccessToken = session.AccessToken ?? string.Empty,
-        };
 
     private static string FriendlyGotrueError(GotrueException ex)
     {
