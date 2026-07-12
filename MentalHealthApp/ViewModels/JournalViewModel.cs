@@ -44,6 +44,14 @@ public partial class JournalViewModel : BaseViewModel
         _database = database;
     }
 
+    partial void OnSearchQueryChanged(string? value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            _ = LoadEntriesAsync();
+        }
+    }
+
     // ── Commands ───────────────────────────────────────────────────────────────
 
     [RelayCommand]

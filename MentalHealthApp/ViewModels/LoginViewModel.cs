@@ -60,7 +60,7 @@ public partial class LoginViewModel : BaseViewModel
             var result = await _authService.SignInAsync(Email.Trim(), Password);
 
             if (result.IsSuccess)
-                await Shell.Current.GoToAsync("//main");
+                await Shell.Current.GoToAsync("//main/home");
             else
                 ErrorMessage = result.ErrorMessage ?? "Login failed.";
         }

@@ -83,7 +83,7 @@ public partial class SignUpViewModel : BaseViewModel
             var result = await _authService.SignUpAsync(Email.Trim(), Password, FullName.Trim());
 
             if (result.IsSuccess)
-                await Shell.Current.GoToAsync("//main");
+                await Shell.Current.GoToAsync("//main/home");
             else
                 ErrorMessage = result.ErrorMessage ?? "Sign-up failed.";
         }

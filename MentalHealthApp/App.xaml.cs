@@ -51,7 +51,7 @@ namespace MentalHealthApp
                  {
                      MainThread.BeginInvokeOnMainThread(async () =>
                      {
-                         await Shell.Current.GoToAsync("//main");
+                         await Shell.Current.GoToAsync("//main/home");
                      });
                  }
                 else

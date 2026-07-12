@@ -25,6 +25,7 @@
     <TabBar Route="main">
 
         <ShellContent
+            Route="home"
             Title="Home"
             ContentTemplate="{DataTemplate views:HomePage}"/>
 
