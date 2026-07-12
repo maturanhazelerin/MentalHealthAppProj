@@ -9,7 +9,8 @@ public partial class AppShell : Shell
         InitializeComponent();
 
         // Auth pages are navigated to as modal/stack pages (not in the TabBar)
-        Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
-        Routing.RegisterRoute(nameof(SignUpPage), typeof(SignUpPage));
+        Routing.RegisterRoute(nameof(LoginPage),    typeof(LoginPage));
+        Routing.RegisterRoute(nameof(SignUpPage),   typeof(SignUpPage));
+        Routing.RegisterRoute(nameof(InsightsPage), typeof(InsightsPage));
     }
 }

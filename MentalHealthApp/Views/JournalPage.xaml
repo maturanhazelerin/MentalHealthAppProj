@@ -2,94 +2,179 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MentalHealthApp.ViewModels"
+    xmlns:models="clr-namespace:MentalHealthApp.Models"
     x:Class="MentalHealthApp.Views.JournalPage"
+    x:DataType="vm:JournalViewModel"
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout
-        Padding="25"
-        Spacing="15">
+    <Grid>
+        <!-- Main Layout -->
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="15">
 
-        <!-- Title -->
-        <Label
-            Text="📖 My Journal"
-            FontSize="28"
-            FontAttributes="Bold"
-            TextColor="Black"/>
+            <!-- Title -->
+            <Label
+                Text="📖 My Journal"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="Black"/>
 
-        <!-- Search -->
-        <SearchBar
-            Placeholder="Search journal entries..."
-            BackgroundColor="#F5F5F5"
-            HeightRequest="45"/>
+            <!-- Search -->
+            <SearchBar
+                Placeholder="Search journal entries..."
+                TextColor="Black"
+                BackgroundColor="#F5F5F5"
+                HeightRequest="45"
+                Text="{Binding SearchQuery}"
+                SearchCommand="{Binding SearchCommand}"/>
 
-        <!-- New Entry Button -->
-        <Button
-            Text="+ New Entry"
-            BackgroundColor="#4A90E2"
-            TextColor="White"
-            HeightRequest="50"
-            CornerRadius="12"/>
+            <!-- New Entry Button -->
+            <Button
+                Text="+ New Entry"
+                BackgroundColor="#4A90E2"
+                TextColor="White"
+                HeightRequest="50"
+                CornerRadius="12"
+                Command="{Binding AddEntryCommand}"/>
 
-        <!-- Entries List (temporary UI) -->
-        <ScrollView>
+            <!-- Loading Indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="#4A90E2"
+                HorizontalOptions="Center"/>
 
-            <VerticalStackLayout Spacing="15">
+            <!-- Entries List -->
+            <ScrollView VerticalScrollBarVisibility="Never" Grid.Row="1">
+                <CollectionView
+                    ItemsSource="{Binding JournalEntries}"
+                    SelectionMode="None">
+                    
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:JournalEntry">
+                            <Frame
+                                CornerRadius="12"
+                                Padding="15"
+                                BackgroundColor="#F7FAFF"
+                                BorderColor="#D6E8FF"
+                                Margin="0,0,0,12">
+                                <Frame.GestureRecognizers>
+                                    <!-- Edit Entry on Card Tap -->
+                                    <TapGestureRecognizer 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:JournalViewModel}}, Path=EditEntryCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
 
-                <!-- Entry 1 -->
-                <Frame
-                    CornerRadius="12"
-                    Padding="15"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label 
+                                        Text="{Binding Title, StringFormat='📝 {0}'}"
+                                        FontSize="18"
+                                        FontAttributes="Bold"
+                                        TextColor="Black"/>
 
-                    <VerticalStackLayout Spacing="5">
+                                    <Label 
+                                        Text="{Binding CreatedAt, StringFormat='{0:MMMM dd, yyyy}'}"
+                                        FontSize="12"
+                                        TextColor="Gray"/>
 
-                        <Label Text="📝 First Day of College"
-                               FontSize="18"
-                               FontAttributes="Bold"/>
+                                    <Label 
+                                        Text="{Binding Content}"
+                                        FontSize="13"
+                                        TextColor="Black"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="3"/>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
 
-                        <Label Text="July 6, 2026"
-                               FontSize="12"
-                               TextColor="Gray"/>
+                </CollectionView>
+            </ScrollView>
 
-                        <Label Text="Today I felt overwhelmed but excited..."
-                               FontSize="13"
-                               TextColor="Black"/>
+        </VerticalStackLayout>
 
-                    </VerticalStackLayout>
+        <!-- Overlay Dialog Frame (Popup style) -->
+        <Grid 
+            BackgroundColor="#80000000"
+            IsVisible="{Binding IsEditorVisible}"
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="FillAndExpand">
+            
+            <Frame
+                CornerRadius="18"
+                Padding="20"
+                Margin="20, 50"
+                BackgroundColor="White"
+                BorderColor="#D6E8FF"
+                VerticalOptions="Center"
+                HorizontalOptions="FillAndExpand">
+                
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="{Binding EditorTitleText}"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#4A90E2"
+                        HorizontalOptions="Center"/>
 
-                </Frame>
+                    <!-- Title input -->
+                    <Label Text="Title" FontAttributes="Bold" TextColor="Black"/>
+                    <Entry
+                        Text="{Binding EntryTitle}"
+                        Placeholder="Enter title..."
+                        TextColor="Black"
+                        BackgroundColor="#F7F7F7"/>
 
-                <!-- Entry 2 -->
-                <Frame
-                    CornerRadius="12"
-                    Padding="15"
-                    BackgroundColor="#F7FAFF"
-                    BorderColor="#D6E8FF">
+                    <!-- Content input -->
+                    <Label Text="Content" FontAttributes="Bold" TextColor="Black"/>
+                    <Editor
+                        Text="{Binding EntryContent}"
+                        Placeholder="Write your thoughts..."
+                        AutoSize="TextChanges"
+                        TextColor="Black"
+                        BackgroundColor="#F7F7F7"
+                        HeightRequest="150"/>
 
-                    <VerticalStackLayout Spacing="5">
+                    <!-- Error label inside editor -->
+                    <Label 
+                        Text="{Binding ErrorMessage}"
+                        TextColor="Red"
+                        FontSize="12"
+                        IsVisible="{Binding HasError}"/>
 
-                        <Label Text="📝 Stress Day"
-                               FontSize="18"
-                               FontAttributes="Bold"/>
+                    <!-- Controls -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                        <Button
+                            Grid.Column="0"
+                            Text="Cancel"
+                            BackgroundColor="LightGray"
+                            TextColor="Black"
+                            CornerRadius="8"
+                            Command="{Binding CancelEditCommand}"/>
 
-                        <Label Text="July 5, 2026"
-                               FontSize="12"
-                               TextColor="Gray"/>
+                        <Button
+                            Grid.Column="1"
+                            Text="Delete"
+                            BackgroundColor="#E74C3C"
+                            TextColor="White"
+                            CornerRadius="8"
+                            IsVisible="{Binding IsDeleteButtonVisible}"
+                            Command="{Binding DeleteEntryCommand}"/>
 
-                        <Label Text="Exams are getting harder and I feel tired..."
-                               FontSize="13"
-                               TextColor="Black"/>
-
-                    </VerticalStackLayout>
-
-                </Frame>
-
-            </VerticalStackLayout>
-
-        </ScrollView>
-
-    </VerticalStackLayout>
+                        <Button
+                            Grid.Column="2"
+                            Text="Save"
+                            BackgroundColor="#4A90E2"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Command="{Binding SaveEntryCommand}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
 
 </ContentPage>

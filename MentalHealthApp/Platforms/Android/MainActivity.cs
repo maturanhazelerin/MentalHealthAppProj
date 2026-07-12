@@ -2,6 +2,7 @@ using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.OS;
+using Plugin.LocalNotification;
 
 namespace MentalHealthApp
 {
@@ -15,6 +16,7 @@ namespace MentalHealthApp
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
+            LocalNotificationCenter.NotifyNotificationTapped(Intent);
             // Handle deep link if the app was cold-started from the email link
             HandleIntent(Intent);
         }
@@ -22,6 +24,7 @@ namespace MentalHealthApp
         protected override void OnNewIntent(Intent? intent)
         {
             base.OnNewIntent(intent);
+            LocalNotificationCenter.NotifyNotificationTapped(intent);
             // Handle deep link if the app was already running (SingleTop)
             HandleIntent(intent);
         }

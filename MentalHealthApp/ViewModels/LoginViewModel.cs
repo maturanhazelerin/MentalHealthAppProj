@@ -75,3 +75,5 @@ public partial class LoginViewModel : BaseViewModel
     [RelayCommand]
     private void TogglePasswordVisibility() => IsPasswordVisible = !IsPasswordVisible;
 }
+
+

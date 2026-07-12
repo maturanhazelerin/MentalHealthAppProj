@@ -2,85 +2,119 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MentalHealthApp.ViewModels"
     x:Class="MentalHealthApp.Views.InsightsPage"
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
 
-    <VerticalStackLayout Padding="25" Spacing="15">
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="16">
 
-        <!-- Title -->
-        <Label
-            Text="📊 Insights"
-            FontSize="28"
-            FontAttributes="Bold"
-            TextColor="#4A90E2"/>
-
-        <!-- Time Filters -->
-        <HorizontalStackLayout Spacing="10">
-
-            <Button Text="3 Days"
-                    BackgroundColor="#EAF3FF"
-                    TextColor="#4A90E2"/>
-
-            <Button Text="7 Days"
-                    BackgroundColor="#EAF3FF"
-                    TextColor="#4A90E2"/>
-
-            <Button Text="30 Days"
-                    BackgroundColor="#EAF3FF"
-                    TextColor="#4A90E2"/>
-
-        </HorizontalStackLayout>
-
-        <!-- PIE CHART PLACEHOLDER -->
-        <Frame
-            HeightRequest="250"
-            BackgroundColor="#F7FAFF"
-            BorderColor="#D6E8FF"
-            CornerRadius="18"
-            Padding="10">
-
+            <!-- Title -->
             <Label
-                Text="🥧 Pie Chart (Mood Breakdown)"
+                Text="📊 Insights"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="Black"/>
+
+            <!-- Time Filters -->
+            <HorizontalStackLayout Spacing="10">
+
+                <Button
+                    x:Name="Btn3Days"
+                    Text="3 Days"
+                    BackgroundColor="#EAF3FF"
+                    TextColor="#4A90E2"
+                    CornerRadius="12"
+                    Command="{Binding SelectDayRangeCommand}"
+                    CommandParameter="3"/>
+
+                <Button
+                    x:Name="Btn7Days"
+                    Text="7 Days"
+                    BackgroundColor="#4A90E2"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Command="{Binding SelectDayRangeCommand}"
+                    CommandParameter="7"/>
+
+                <Button
+                    x:Name="Btn30Days"
+                    Text="30 Days"
+                    BackgroundColor="#EAF3FF"
+                    TextColor="#4A90E2"
+                    CornerRadius="12"
+                    Command="{Binding SelectDayRangeCommand}"
+                    CommandParameter="30"/>
+
+            </HorizontalStackLayout>
+
+            <!-- ═══ PIE CHART ═══ -->
+            <Frame
+                HeightRequest="270"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF"
+                CornerRadius="18"
+                Padding="12">
+
+                <GraphicsView
+                    x:Name="PieChart"
+                    HeightRequest="246"
+                    HorizontalOptions="Fill"/>
+
+            </Frame>
+
+            <!-- No data message -->
+            <Label
+                Text="Log your first mood on the Home page!"
+                TextColor="Gray"
+                FontSize="15"
                 HorizontalOptions="Center"
-                VerticalOptions="Center"
-                TextColor="Gray"/>
-        </Frame>
+                IsVisible="{Binding HasNoData}"/>
 
-        <!-- LEGEND (5 MOODS) -->
-        <VerticalStackLayout Spacing="10">
+            <!-- ═══ MOOD BREAKDOWN BARS ═══ -->
+            <VerticalStackLayout
+                IsVisible="{Binding HasData}"
+                Spacing="10">
 
-            <Label Text="Legend"
-                   FontAttributes="Bold"
-                   FontSize="18"/>
+                <Label
+                    Text="Mood Breakdown"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="Black"/>
 
-            <HorizontalStackLayout>
-                <Label Text="😊 Happy" WidthRequest="120"/>
-                <Label Text="40%" TextColor="Gray"/>
-            </HorizontalStackLayout>
+                <CollectionView
+                    ItemsSource="{Binding MoodStats}"
+                    SelectionMode="None">
 
-            <HorizontalStackLayout>
-                <Label Text="😢 Sad" WidthRequest="120"/>
-                <Label Text="20%" TextColor="Gray"/>
-            </HorizontalStackLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MoodStat">
+                            <VerticalStackLayout Spacing="4" Padding="0,5,0,5">
 
-            <HorizontalStackLayout>
-                <Label Text="😰 Anxious" WidthRequest="120"/>
-                <Label Text="20%" TextColor="Gray"/>
-            </HorizontalStackLayout>
+                                <!-- Stat label -->
+                                <Label
+                                    Text="{Binding DisplayText}"
+                                    FontSize="15"
+                                    TextColor="Black"/>
 
-            <HorizontalStackLayout>
-                <Label Text="😠 Angry" WidthRequest="120"/>
-                <Label Text="10%" TextColor="Gray"/>
-            </HorizontalStackLayout>
+                                <!-- Proportional progress bar -->
+                                <ProgressBar
+                                    Progress="{Binding ProgressValue}"
+                                    ProgressColor="{Binding BarColor}"
+                                    BackgroundColor="#DDE9FA"
+                                    HeightRequest="14"
+                                    HorizontalOptions="Fill"
+                                    Margin="0,2,0,2"/>
 
-            <HorizontalStackLayout>
-                <Label Text="😐 Neutral" WidthRequest="120"/>
-                <Label Text="10%" TextColor="Gray"/>
-            </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
-
-    </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

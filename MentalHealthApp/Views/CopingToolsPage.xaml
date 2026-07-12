@@ -21,7 +21,9 @@
         <!-- Search -->
 
         <SearchBar
+            x:Name="SearchBar"
             Placeholder="Search coping tools..."
+            TextColor="Black"
             BackgroundColor="#F5F5F5"
             TextChanged="OnSearchChanged"/>
 
@@ -33,6 +35,7 @@
                 <!-- Breathing -->
 
                 <Frame
+                    x:Name="BreathingFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -43,6 +46,7 @@
 
                             <Label
                                 Text="🌬 Breathing Exercise"
+                                TextColor="Black"
                                 FontAttributes="Bold"
                                 FontSize="18"/>
 
@@ -67,6 +71,7 @@
                 <!-- Grounding -->
 
                 <Frame
+                    x:Name="GroundingFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -77,6 +82,7 @@
 
                             <Label
                                 Text="🧠 Grounding Technique"
+                                TextColor="Black"
                                 FontAttributes="Bold"
                                 FontSize="18"/>
 
@@ -101,6 +107,7 @@
                 <!-- Stretching -->
 
                 <Frame
+                    x:Name="StretchingFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -111,6 +118,7 @@
 
                             <Label
                                 Text="🤸 Stretching"
+                                TextColor="Black"
                                 FontAttributes="Bold"
                                 FontSize="18"/>
 
@@ -135,6 +143,7 @@
                 <!-- Motivation -->
 
                 <Frame
+                    x:Name="QuotesFrame"
                     BackgroundColor="#F7FAFF"
                     BorderColor="#D6E8FF"
                     Padding="15">
@@ -145,6 +154,7 @@
 
                             <Label
                                 Text="💙 Motivational Quotes"
+                                TextColor="Black"
                                 FontAttributes="Bold"
                                 FontSize="18"/>
 

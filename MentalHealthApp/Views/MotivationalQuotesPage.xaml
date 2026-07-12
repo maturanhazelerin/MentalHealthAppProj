@@ -39,7 +39,7 @@
         <Button
             Text="✨ New Quote"
             BackgroundColor="#4A90E2"
-            TextColor="White"
+            TextColor="Black"
             CornerRadius="15"
             Clicked="NewQuoteClicked"/>
 

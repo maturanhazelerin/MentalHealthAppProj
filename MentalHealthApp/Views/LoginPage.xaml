@@ -93,7 +93,6 @@
                         VerticalOptions="Center"/>
                 </Grid>
             </Border>
-
             <!-- Error Message -->
             <Label
                 Text="{Binding ErrorMessage}"

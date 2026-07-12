@@ -47,13 +47,13 @@ namespace MentalHealthApp
                 // Navigate to the main app on the UI thread.
                 // Whether it's a signup confirmation or a magic-link login,
                 // a valid access_token means the user is authenticated.
-                if (!string.IsNullOrEmpty(accessToken))
-                {
-                    MainThread.BeginInvokeOnMainThread(async () =>
-                    {
-                        await Shell.Current.GoToAsync("//main");
-                    });
-                }
+                 if (!string.IsNullOrEmpty(accessToken))
+                 {
+                     MainThread.BeginInvokeOnMainThread(async () =>
+                     {
+                         await Shell.Current.GoToAsync("//main");
+                     });
+                 }
                 else
                 {
                     // Token not in URL — email confirmation only verified server-side.

@@ -33,7 +33,8 @@
                 <Label
                     Text="ℹ️ App Information"
                     FontSize="18"
-                    FontAttributes="Bold"/>
+                    FontAttributes="Bold"
+                    TextColor="#4A90E2"/>
 
                 <Label
                     Text="Mental Health App helps users monitor moods, write journal entries, create crisis plans, and access coping tools."

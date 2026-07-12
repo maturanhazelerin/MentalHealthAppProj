@@ -1,31 +1,32 @@
+using MentalHealthApp.ViewModels;
+
 namespace MentalHealthApp.Views;
 
 public partial class SettingsPage : ContentPage
 {
-    public SettingsPage()
+    private readonly SettingsViewModel _viewModel;
+
+    public SettingsPage(SettingsViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel     = viewModel;
+        BindingContext = _viewModel;
     }
-
 
     // Delete Account
     private async void DeleteAccountClicked(object sender, EventArgs e)
     {
         bool answer = await DisplayAlert(
             "Delete Account",
-            "Are you sure you want to delete your account?",
-            "Delete",
+            "Are you absolutely sure you want to permanently delete your account? This will wipe your profile and all logs (moods and journal entries). This action cannot be undone.",
+            "Delete Permanently",
             "Cancel");
 
         if (answer)
         {
-            await DisplayAlert(
-                "Account Deleted",
-                "Your account deletion request has been submitted.",
-                "OK");
+            await _viewModel.DeleteAccountCommand.ExecuteAsync(null);
         }
     }
-
 
     // Logout
     private async void LogoutClicked(object sender, EventArgs e)
@@ -38,10 +39,7 @@ public partial class SettingsPage : ContentPage
 
         if (answer)
         {
-            await DisplayAlert(
-                "Logged Out",
-                "You have been logged out.",
-                "OK");
+            await _viewModel.LogoutCommand.ExecuteAsync(null);
         }
     }
 }

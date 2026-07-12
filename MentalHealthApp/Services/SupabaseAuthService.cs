@@ -6,30 +6,65 @@ using Supabase.Gotrue.Exceptions;
 namespace MentalHealthApp.Services;
 
 /// <summary>
-/// Implements <see cref="IAuthService"/> using the Supabase GoTrue auth client directly.
-/// We do NOT call InitializeAsync() on the full Supabase.Client because that triggers
-/// a PostgREST schema-fetch request (PGRST125) unrelated to authentication.
+/// Implements <see cref="IAuthService"/> using the Supabase GoTrue auth client.
+/// Receives the shared <see cref="Supabase.Client"/> singleton via dependency injection
+/// so that <see cref="MoodDatabase"/> can reuse the same authenticated session.
 /// </summary>
 public class SupabaseAuthService : IAuthService
 {
     private readonly Supabase.Client _client;
+    private bool _forceLoggedOut = false;
 
-    public UserSession? CurrentSession { get; private set; }
-
-    public SupabaseAuthService()
+    public UserSession? CurrentSession
     {
-        var options = new SupabaseOptions
+        get
         {
-            AutoRefreshToken    = true,
-            AutoConnectRealtime = false,
-            // Skip PostgREST / Realtime initialisation — we only need Auth.
-        };
+            if (_forceLoggedOut) return null;
 
-        _client = new Supabase.Client(SupabaseConfig.Url, SupabaseConfig.AnonKey, options);
-        // ⚠️  Do NOT call _client.InitializeAsync() here.
-        //     That method fetches the PostgREST schema and causes PGRST125 when
-        //     the client hasn't been configured for database access.
+            if (_client.Auth.CurrentSession != null)
+            {
+                return MapSession(_client.Auth.CurrentSession);
+            }
+            return null;
+        }
     }
+
+    public SupabaseAuthService(Supabase.Client client)
+    {
+        _client = client;
+    }
+
+    /// <inheritdoc/>
+    public async Task<bool> DeleteAccountAsync()
+    {
+        _forceLoggedOut = true;
+
+        try
+        {
+            // Call the PostgreSQL security definer function to delete from auth.users (RLS takes care of data cascade deletion)
+            await _client.Rpc("delete_user_account", null);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:DeleteAccount] RPC Error: {ex}");
+        }
+
+        try
+        {
+            // Call SignOut locally to clear state and trigger the SessionHandler.
+            // If the server call fails because the user is already deleted, we swallow it.
+            await _client.Auth.SignOut();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:DeleteAccount] SignOut network call failed as expected: {ex}");
+        }
+
+        return true;
+    }
+
+
+
 
     /// <inheritdoc/>
     public async Task<AuthResult> SignInAsync(string email, string password)
@@ -41,8 +76,9 @@ public class SupabaseAuthService : IAuthService
             if (session?.User is null)
                 return AuthResult.Failure("Sign-in failed. Please check your credentials.");
 
-            CurrentSession = MapSession(session);
-            return AuthResult.Success(CurrentSession);
+            _forceLoggedOut = false;
+            var userSession = MapSession(session);
+            return AuthResult.Success(userSession);
         }
         catch (GotrueException ex)
         {
@@ -79,8 +115,9 @@ public class SupabaseAuthService : IAuthService
             if (string.IsNullOrEmpty(session.AccessToken))
                 return AuthResult.Failure("Account created! Please check your email to confirm your account, then log in.");
 
-            CurrentSession = MapSession(session);
-            return AuthResult.Success(CurrentSession);
+            _forceLoggedOut = false;
+            var userSession = MapSession(session);
+            return AuthResult.Success(userSession);
         }
         catch (GotrueException ex)
         {
@@ -94,11 +131,10 @@ public class SupabaseAuthService : IAuthService
         }
     }
 
-    /// <inheritdoc/>
     public async Task SignOutAsync()
     {
+        _forceLoggedOut = true;
         await _client.Auth.SignOut();
-        CurrentSession = null;
     }
 
     // ── helpers ────────────────────────────────────────────────────────────────

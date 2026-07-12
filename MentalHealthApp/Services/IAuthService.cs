@@ -16,6 +16,11 @@ public interface IAuthService
     /// <summary>Signs out the currently authenticated user.</summary>
     Task SignOutAsync();
 
+    /// <summary>Permanently deletes the current user account and wipes their data.</summary>
+    Task<bool> DeleteAccountAsync();
+
     /// <summary>Gets the currently cached session, or null if not signed in.</summary>
     UserSession? CurrentSession { get; }
 }
+
+
