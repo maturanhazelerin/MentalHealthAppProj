@@ -93,6 +93,19 @@
                         VerticalOptions="Center"/>
                 </Grid>
             </Border>
+            <!-- Forgot Password Link -->
+            <Label
+                Text="Forgot Password?"
+                TextColor="#4A90E2"
+                FontSize="13"
+                FontAttributes="Bold"
+                HorizontalOptions="End"
+                Margin="0,-4,0,0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ForgotPasswordCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+
             <!-- Error Message -->
             <Label
                 Text="{Binding ErrorMessage}"

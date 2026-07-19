@@ -180,7 +180,67 @@ public class SupabaseAuthService : IAuthService
     public async Task SignOutAsync()
     {
         _forceLoggedOut = true;
-        await _client.Auth.SignOut();
+        try
+        {
+            // SignOut() revokes the token server-side and clears the GoTrue session cache.
+            // _forceLoggedOut ensures CurrentSession returns null even if the network call fails.
+            await _client.Auth.SignOut();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:SignOut] SignOut network call error: {ex}");
+        }
+    }
+
+    /// <inheritdoc/>
+    public async Task<AuthResult> SendPasswordResetEmailAsync(string email)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+            return AuthResult.Failure("Please enter your email address.");
+
+        try
+        {
+            await _client.Auth.ResetPasswordForEmail(email.Trim());
+            return AuthResult.Success(null);
+        }
+        catch (GotrueException ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:ResetPassword] GotrueException: {ex.Message}");
+            return AuthResult.Failure(FriendlyGotrueError(ex));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:ResetPassword] Exception: {ex}");
+            return AuthResult.Failure(FriendlyGenericError(ex));
+        }
+    }
+
+    /// <inheritdoc/>
+    public async Task<AuthResult> UpdatePasswordAsync(string newPassword)
+    {
+        if (string.IsNullOrWhiteSpace(newPassword))
+            return AuthResult.Failure("Please enter a new password.");
+
+        try
+        {
+            var updated = await _client.Auth.Update(new UserAttributes { Password = newPassword });
+
+            if (updated is null)
+                return AuthResult.Failure("Password update failed. Please try again.");
+
+            _forceLoggedOut = false;
+            return AuthResult.Success(MapSession(_client.Auth.CurrentSession!));
+        }
+        catch (GotrueException ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:UpdatePassword] GotrueException: {ex.Message}");
+            return AuthResult.Failure(FriendlyGotrueError(ex));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Auth:UpdatePassword] Exception: {ex}");
+            return AuthResult.Failure(FriendlyGenericError(ex));
+        }
     }
 
     // ── helpers ────────────────────────────────────────────────────────────────

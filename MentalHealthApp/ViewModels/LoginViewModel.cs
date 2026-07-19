@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MentalHealthApp.Services;
+using MentalHealthApp.Views;
 
 namespace MentalHealthApp.ViewModels;
 
@@ -74,6 +75,12 @@ public partial class LoginViewModel : BaseViewModel
 
     [RelayCommand]
     private void TogglePasswordVisibility() => IsPasswordVisible = !IsPasswordVisible;
+
+    [RelayCommand]
+    private async Task ForgotPasswordAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(ResetPasswordPage));
+    }
 }
 
 

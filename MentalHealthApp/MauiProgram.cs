@@ -46,6 +46,8 @@ namespace MentalHealthApp
             builder.Services.AddTransient<InsightsViewModel>();
             builder.Services.AddTransient<JournalViewModel>();
             builder.Services.AddTransient<SettingsViewModel>();
+            builder.Services.AddTransient<ResetPasswordViewModel>();
+            builder.Services.AddTransient<SetNewPasswordViewModel>();
 
             // ── Views ───────────────────────────────────────────────────────────
             builder.Services.AddTransient<WelcomePage>();
@@ -57,6 +59,8 @@ namespace MentalHealthApp
             builder.Services.AddTransient<JournalPage>();
             builder.Services.AddTransient<SettingsPage>();
             builder.Services.AddTransient<CrisisPlanPage>();
+            builder.Services.AddTransient<ResetPasswordPage>();
+            builder.Services.AddTransient<SetNewPasswordPage>();
 
 
 
