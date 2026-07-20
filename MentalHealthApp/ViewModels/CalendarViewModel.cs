@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MentalHealthApp.Models;
@@ -15,12 +16,6 @@ public partial class CalendarViewModel : ObservableObject
     private DateTime selectedDate = DateTime.Today;
 
     [ObservableProperty]
-    private string savedMood = string.Empty;
-
-    [ObservableProperty]
-    private string savedNote = string.Empty;
-
-    [ObservableProperty]
     private string selectedDateText = "Tap a date below to view your mood";
 
     [ObservableProperty]
@@ -31,7 +26,10 @@ public partial class CalendarViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(HasNoData))]
     private bool hasSavedData = false;
 
-    /// <summary>True only after a date is tapped AND that date has no saved entry.</summary>
+    /// <summary>All mood entries recorded for the selected date, ordered by time.</summary>
+    public ObservableCollection<MoodEntry> DayMoods { get; } = new();
+
+    /// <summary>True only after a date is tapped AND that date has no saved entries.</summary>
     public bool HasNoData => HasDateSelected && !HasSavedData;
 
     // ── Month navigation ───────────────────────────────────────────────────
@@ -71,19 +69,13 @@ public partial class CalendarViewModel : ObservableObject
         SelectedDateText = date.ToString("MMMM dd, yyyy");
         HasDateSelected  = true;
 
-        MoodEntry? entry = await _database.GetMoodByDateAsync(date);
+        DayMoods.Clear();
 
-        if (entry is not null)
-        {
-            SavedMood   = entry.Mood;
-            SavedNote   = string.IsNullOrWhiteSpace(entry.Note) ? "No note written." : entry.Note;
-            HasSavedData = true;
-        }
-        else
-        {
-            SavedMood    = string.Empty;
-            SavedNote    = string.Empty;
-            HasSavedData = false;
-        }
+        var entries = await _database.GetMoodsByDateAsync(date);
+
+        foreach (var entry in entries)
+            DayMoods.Add(entry);
+
+        HasSavedData = DayMoods.Count > 0;
     }
 }

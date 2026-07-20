@@ -13,6 +13,7 @@
 
             <!-- Converters available app-wide -->
             <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

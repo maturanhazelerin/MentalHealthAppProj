@@ -18,39 +18,33 @@ public class MoodDatabase
     }
 
     /// <summary>
-    /// Inserts or updates a mood entry for the given date.
-    /// Uses an upsert so re-logging the same calendar day replaces the existing record.
+    /// Inserts a new mood entry, preserving the full timestamp so multiple moods
+    /// can be recorded per day at different times.
     /// </summary>
     public async Task SaveMoodAsync(MoodEntry mood)
     {
-        // Normalise to UTC midnight so the unique (user_id, date) constraint works
-        // consistently regardless of local timezone.
-        mood.Date = mood.Date.Date.ToUniversalTime();
+        // Keep the full local time (converted to UTC) so per-day, per-time queries work.
+        mood.Date = mood.Date.ToUniversalTime();
 
-        // ⚠️ UserId MUST be set explicitly before upserting.
-        //    If we leave it as the default "" the JSON body contains "user_id":""
-        //    which overrides the column's DEFAULT auth.uid() and fails the uuid cast.
         var userId = _client.Auth.CurrentUser?.Id;
         if (string.IsNullOrEmpty(userId))
             throw new InvalidOperationException("Cannot save mood: no authenticated user session.");
 
         mood.UserId = userId;
 
-        // Conflict on the (user_id, date) unique constraint so that re-logging the
-        // same calendar day updates the existing row rather than inserting a duplicate.
+        // Insert (not Upsert) — multiple entries per day are now allowed.
         await _client
             .From<MoodEntry>()
-            .Upsert(mood, new Postgrest.QueryOptions
+            .Insert(mood, new Postgrest.QueryOptions
             {
                 Returning = Postgrest.QueryOptions.ReturnType.Minimal
             });
     }
 
-
-    /// <summary>Returns the mood entry for the given calendar date, or <c>null</c> if none.</summary>
-    public async Task<MoodEntry?> GetMoodByDateAsync(DateTime date)
+    /// <summary>Returns all mood entries for the given calendar date, ordered by time ascending.</summary>
+    public async Task<List<MoodEntry>> GetMoodsByDateAsync(DateTime date)
     {
-        // Build an inclusive 24-hour UTC window for the requested date.
+        // Build an inclusive 24-hour UTC window for the requested local date.
         var utcStart = date.Date.ToUniversalTime();
         var utcEnd   = utcStart.AddDays(1);
 
@@ -58,10 +52,10 @@ public class MoodDatabase
             .From<MoodEntry>()
             .Filter("date", Postgrest.Constants.Operator.GreaterThanOrEqual, utcStart.ToString("o"))
             .Filter("date", Postgrest.Constants.Operator.LessThan,           utcEnd.ToString("o"))
-            .Limit(1)
+            .Order("date", Postgrest.Constants.Ordering.Ascending)
             .Get();
 
-        return response.Models.FirstOrDefault();
+        return response.Models;
     }
 
     /// <summary>Returns all mood entries whose date falls within [startDate, endDate] inclusive.</summary>
@@ -74,6 +68,7 @@ public class MoodDatabase
             .From<MoodEntry>()
             .Filter("date", Postgrest.Constants.Operator.GreaterThanOrEqual, utcStart.ToString("o"))
             .Filter("date", Postgrest.Constants.Operator.LessThan,           utcEnd.ToString("o"))
+            .Order("date", Postgrest.Constants.Ordering.Ascending)
             .Get();
 
         return response.Models;

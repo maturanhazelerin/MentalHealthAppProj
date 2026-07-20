@@ -38,6 +38,10 @@
             ContentTemplate="{DataTemplate views:NotificationsPage}"/>
 
         <ShellContent
+            Title="Profile"
+            ContentTemplate="{DataTemplate views:ProfilePage}"/>
+
+        <ShellContent
             Title="Settings"
             ContentTemplate="{DataTemplate views:SettingsPage}"/>
 

@@ -1,4 +1,4 @@
-using Plugin.LocalNotification;
+﻿using Plugin.LocalNotification;
 
 namespace MentalHealthApp.Views;
 
@@ -8,22 +8,27 @@ public partial class NotificationsPage : ContentPage
     {
         InitializeComponent();
 
-        // Populate valid times at 30-minute intervals
+        // Populate all three pickers with 30-minute intervals
         var timeList = new List<string>();
         for (int h = 0; h < 24; h++)
         {
             timeList.Add($"{h:D2}:00");
             timeList.Add($"{h:D2}:30");
         }
-        ReminderTimePicker.ItemsSource = timeList;
-        ReminderTimePicker.SelectedItem = "20:00"; // Default
-    }
 
+        MoodTimePicker.ItemsSource    = timeList;
+        JournalTimePicker.ItemsSource = timeList;
+        CopingTimePicker.ItemsSource  = timeList;
+
+        // Sensible defaults
+        MoodTimePicker.SelectedItem    = "07:00";
+        JournalTimePicker.SelectedItem = "12:00";
+        CopingTimePicker.SelectedItem  = "20:00";
+    }
 
     private async void SaveNotificationsClicked(object sender, EventArgs e)
     {
 #if !WINDOWS
-        // Request permissions if not granted (Android/iOS)
         if (!await LocalNotificationCenter.Current.AreNotificationsEnabled())
         {
             var granted = await LocalNotificationCenter.Current.RequestNotificationPermission();
@@ -35,101 +40,86 @@ public partial class NotificationsPage : ContentPage
         }
 #endif
 
-        // Get selected time from Picker
-        var selectedTimeStr = ReminderTimePicker.SelectedItem?.ToString();
-        if (string.IsNullOrEmpty(selectedTimeStr) || !TimeSpan.TryParse(selectedTimeStr, out var time))
+        // Helper: parse a time string like "07:30" and build a DateTime for today
+        // (bumped to tomorrow if the time has already passed today)
+        static DateTime? GetScheduleTime(Picker picker)
         {
-            await DisplayAlert("Selection Required", "Please select a reminder time from the dropdown list.", "OK");
-            return;
-        }
-
-        // Calculate schedule starting time
-        var todaySchedule = DateTime.Today.Add(time);
-        if (todaySchedule < DateTime.Now)
-        {
-            todaySchedule = todaySchedule.AddDays(1);
+            var str = picker.SelectedItem?.ToString();
+            if (string.IsNullOrEmpty(str) || !TimeSpan.TryParse(str, out var ts))
+                return null;
+            var schedule = DateTime.Today.Add(ts);
+            if (schedule < DateTime.Now) schedule = schedule.AddDays(1);
+            return schedule;
         }
 
 #if !WINDOWS
-        // Cancel previous notifications
         LocalNotificationCenter.Current.Cancel(1001);
         LocalNotificationCenter.Current.Cancel(1002);
         LocalNotificationCenter.Current.Cancel(1003);
 #endif
 
-        string enabledReminders = "";
+        string enabledReminders = string.Empty;
 
         if (MoodSwitch.IsToggled)
         {
-            enabledReminders += "Mood Reminder\n";
+            var t = GetScheduleTime(MoodTimePicker);
+            if (t == null) { await DisplayAlert("Selection Required", "Please select a time for Mood Reminder.", "OK"); return; }
+            enabledReminders += $"Mood Reminder at {MoodTimePicker.SelectedItem}\n";
 #if !WINDOWS
-            var request = new NotificationRequest
+            await LocalNotificationCenter.Current.Show(new NotificationRequest
             {
                 NotificationId = 1001,
-                Title = "😊 Mood Reminder",
-                Description = "Time to check and log your mood!",
-                Schedule = new NotificationRequestSchedule
-                {
-                    NotifyTime = todaySchedule,
-                    RepeatType = NotificationRepeat.Daily
-                }
-            };
-            await LocalNotificationCenter.Current.Show(request);
+                Title          = "Mood Reminder",
+                Description    = "Time to check and log your mood!",
+                Schedule       = new NotificationRequestSchedule { NotifyTime = t, RepeatType = NotificationRepeat.Daily }
+            });
 #endif
         }
 
         if (JournalSwitch.IsToggled)
         {
-            enabledReminders += "Journal Reminder\n";
+            var t = GetScheduleTime(JournalTimePicker);
+            if (t == null) { await DisplayAlert("Selection Required", "Please select a time for Journal Reminder.", "OK"); return; }
+            enabledReminders += $"Journal Reminder at {JournalTimePicker.SelectedItem}\n";
 #if !WINDOWS
-            var request = new NotificationRequest
+            await LocalNotificationCenter.Current.Show(new NotificationRequest
             {
                 NotificationId = 1002,
-                Title = "📝 Journal Reminder",
-                Description = "Don't forget to write your journal entry today.",
-                Schedule = new NotificationRequestSchedule
-                {
-                    NotifyTime = todaySchedule,
-                    RepeatType = NotificationRepeat.Daily
-                }
-            };
-            await LocalNotificationCenter.Current.Show(request);
+                Title          = "Journal Reminder",
+                Description    = "Don't forget to write your journal entry today.",
+                Schedule       = new NotificationRequestSchedule { NotifyTime = t, RepeatType = NotificationRepeat.Daily }
+            });
 #endif
         }
 
         if (CopingSwitch.IsToggled)
         {
-            enabledReminders += "Coping Reminder\n";
+            var t = GetScheduleTime(CopingTimePicker);
+            if (t == null) { await DisplayAlert("Selection Required", "Please select a time for Coping Reminder.", "OK"); return; }
+            enabledReminders += $"Coping Reminder at {CopingTimePicker.SelectedItem}\n";
 #if !WINDOWS
-            var request = new NotificationRequest
+            await LocalNotificationCenter.Current.Show(new NotificationRequest
             {
                 NotificationId = 1003,
-                Title = "🧘 Coping Reminder",
-                Description = "Take a moment for a coping activity suggestion.",
-                Schedule = new NotificationRequestSchedule
-                {
-                    NotifyTime = todaySchedule,
-                    RepeatType = NotificationRepeat.Daily
-                }
-            };
-            await LocalNotificationCenter.Current.Show(request);
+                Title          = "Coping Reminder",
+                Description    = "Take a moment for a coping activity suggestion.",
+                Schedule       = new NotificationRequestSchedule { NotifyTime = t, RepeatType = NotificationRepeat.Daily }
+            });
 #endif
         }
 
-        if (enabledReminders == "")
-        {
+        if (string.IsNullOrEmpty(enabledReminders))
             enabledReminders = "No reminders enabled.";
-        }
 
 #if WINDOWS
         await DisplayAlert(
             "Notification Settings Saved",
-            $"Enabled:\n{enabledReminders}\nReminder Time: {selectedTimeStr}\n\n(Note: Notification scheduling is saved. Scheduling is bypassed on Windows during debug, but will run on Android/iOS.)",
+            $"Enabled:\n{enabledReminders}\n(Scheduling bypassed on Windows during debug; will run on Android/iOS.)",
             "OK");
 #else
         await DisplayAlert(
             "Notification Settings Saved",
-            $"Enabled:\n{enabledReminders}\nReminder Time: {selectedTimeStr}\n\nDaily notifications successfully scheduled starting at {todaySchedule:g}!",
+            $"Enabled:\n{enabledReminders}\nDaily notifications successfully scheduled!",
             "OK");
 #endif
     }

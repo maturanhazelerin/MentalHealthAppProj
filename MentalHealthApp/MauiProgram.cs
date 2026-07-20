@@ -61,6 +61,7 @@ namespace MentalHealthApp
             builder.Services.AddTransient<CrisisPlanPage>();
             builder.Services.AddTransient<ResetPasswordPage>();
             builder.Services.AddTransient<SetNewPasswordPage>();
+            builder.Services.AddTransient<ProfilePage>();
 
 
 

@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:MentalHealthApp.ViewModels"
+    xmlns:models="clr-namespace:MentalHealthApp.Models"
     x:Class="MentalHealthApp.Views.CalendarPage"
     BackgroundColor="White"
     Shell.NavBarIsVisible="False">
@@ -37,26 +38,36 @@
                         FontSize="15"
                         TextColor="Black"/>
 
-                    <!-- Mood + note (only when a saved entry exists) -->
-                    <VerticalStackLayout
-                        IsVisible="{Binding HasSavedData}"
-                        Spacing="6">
-
-                        <BoxView HeightRequest="1" Color="#D6E8FF" Margin="0,4,0,4"/>
-
-                        <Label Text="Mood" FontAttributes="Bold" TextColor="Black"/>
-                        <Label
-                            Text="{Binding SavedMood}"
-                            FontSize="30"
-                            HorizontalOptions="Center"/>
-
-                        <Label Text="Note" FontAttributes="Bold" TextColor="Black"/>
-                        <Label
-                            Text="{Binding SavedNote}"
-                            TextColor="Black"
-                            LineBreakMode="WordWrap"/>
-
-                    </VerticalStackLayout>
+                    <!-- List of moods for this day (one card per entry) -->
+                    <CollectionView
+                        ItemsSource="{Binding DayMoods}"
+                        IsVisible="{Binding HasSavedData}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:MoodEntry">
+                                <VerticalStackLayout Spacing="4" Margin="0,6,0,0">
+                                    <BoxView HeightRequest="1" Color="#D6E8FF"/>
+                                    <!-- Time -->
+                                    <Label
+                                        Text="{Binding Date, StringFormat='{0:h:mm tt}'}"
+                                        FontSize="12"
+                                        TextColor="Gray"
+                                        FontAttributes="Bold"/>
+                                    <!-- Mood emoji -->
+                                    <Label
+                                        Text="{Binding Mood}"
+                                        FontSize="28"
+                                        HorizontalOptions="Center"/>
+                                    <!-- Note (hidden when empty) -->
+                                    <Label
+                                        Text="{Binding Note}"
+                                        TextColor="Black"
+                                        FontSize="14"
+                                        LineBreakMode="WordWrap"
+                                        IsVisible="{Binding Note, Converter={StaticResource StringNotEmptyConverter}}"/>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
 
                     <!-- No entry for this date -->
                     <Label
@@ -68,6 +79,7 @@
                 </VerticalStackLayout>
 
             </Frame>
+
 
             <!-- ── Month navigation ── -->
             <Grid

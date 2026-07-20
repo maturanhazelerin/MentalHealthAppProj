@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -15,7 +15,7 @@
             <!-- Title -->
             <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
                 <Label
-                    Text="🔔"
+                    Text="&#x1F514;"
                     FontSize="32"
                     VerticalOptions="Center"/>
                 <Label
@@ -34,30 +34,40 @@
                 BackgroundColor="#F7FAFF"
                 BorderColor="#D6E8FF">
 
-                <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="10">
 
-                    <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label
+                                Text="&#x1F60A; Mood Reminder"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="Black"/>
+                            <Label
+                                Text="Receive reminders to check your mood."
+                                TextColor="Gray"
+                                FontSize="14"/>
+                        </VerticalStackLayout>
+                        <Switch
+                            x:Name="MoodSwitch"
+                            Grid.Column="1"
+                            OnColor="#5E2AD8"
+                            IsToggled="False"/>
+                    </Grid>
 
-                        <Label
-                            Text="😊 Mood Reminder"
-                            FontSize="18"
-                            FontAttributes="Bold"
-                            TextColor="Black"/>
-
-                        <Label
-                            Text="Receive reminders to check your mood."
-                            TextColor="Gray"
-                            FontSize="14"/>
-
+                    <!-- Mood time picker -->
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Reminder Time" FontSize="13" TextColor="Gray"/>
+                        <Picker
+                            x:Name="MoodTimePicker"
+                            FontSize="15"
+                            TextColor="Black"
+                            Title="Select Time"
+                            BackgroundColor="Transparent"/>
+                        <BoxView HeightRequest="1" Color="Gray" HorizontalOptions="Fill"/>
                     </VerticalStackLayout>
 
-                    <Switch
-                        x:Name="MoodSwitch"
-                        Grid.Column="1"
-                        OnColor="#5E2AD8"
-                        IsToggled="False"/>
-
-                </Grid>
+                </VerticalStackLayout>
 
             </Frame>
 
@@ -69,30 +79,40 @@
                 BackgroundColor="#F7FAFF"
                 BorderColor="#D6E8FF">
 
-                <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="10">
 
-                    <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label
+                                Text="&#x1F4D3; Journal Reminder"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="Black"/>
+                            <Label
+                                Text="Get reminded to write your journal."
+                                TextColor="Gray"
+                                FontSize="14"/>
+                        </VerticalStackLayout>
+                        <Switch
+                            x:Name="JournalSwitch"
+                            Grid.Column="1"
+                            OnColor="#5E2AD8"
+                            IsToggled="False"/>
+                    </Grid>
 
-                        <Label
-                            Text="📝 Journal Reminder"
-                            FontSize="18"
-                            FontAttributes="Bold"
-                            TextColor="Black"/>
-
-                        <Label
-                            Text="Get reminded to write your journal."
-                            TextColor="Gray"
-                            FontSize="14"/>
-
+                    <!-- Journal time picker -->
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Reminder Time" FontSize="13" TextColor="Gray"/>
+                        <Picker
+                            x:Name="JournalTimePicker"
+                            FontSize="15"
+                            TextColor="Black"
+                            Title="Select Time"
+                            BackgroundColor="Transparent"/>
+                        <BoxView HeightRequest="1" Color="Gray" HorizontalOptions="Fill"/>
                     </VerticalStackLayout>
 
-                    <Switch
-                        x:Name="JournalSwitch"
-                        Grid.Column="1"
-                        OnColor="#5E2AD8"
-                        IsToggled="False"/>
-
-                </Grid>
+                </VerticalStackLayout>
 
             </Frame>
 
@@ -104,60 +124,37 @@
                 BackgroundColor="#F7FAFF"
                 BorderColor="#D6E8FF">
 
-                <Grid ColumnDefinitions="*,Auto">
-
-                    <VerticalStackLayout>
-
-                        <Label
-                            Text="🧘 Coping Reminder"
-                            FontSize="18"
-                            FontAttributes="Bold"
-                            TextColor="Black"/>
-
-                        <Label
-                            Text="Receive coping activity suggestions."
-                            TextColor="Gray"
-                            FontSize="14"/>
-
-                    </VerticalStackLayout>
-
-                    <Switch
-                        x:Name="CopingSwitch"
-                        Grid.Column="1"
-                        OnColor="#5E2AD8"
-                        IsToggled="True"/>
-
-                </Grid>
-
-            </Frame>
-
-
-            <!-- Time -->
-            <Frame
-                CornerRadius="18"
-                Padding="18"
-                BackgroundColor="#F7FAFF"
-                BorderColor="#D6E8FF">
-
                 <VerticalStackLayout Spacing="10">
 
-                    <Label
-                        Text="⏰ Reminder Time"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        TextColor="Black"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label
+                                Text="&#x1F9E0; Coping Reminder"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="Black"/>
+                            <Label
+                                Text="Receive coping activity suggestions."
+                                TextColor="Gray"
+                                FontSize="14"/>
+                        </VerticalStackLayout>
+                        <Switch
+                            x:Name="CopingSwitch"
+                            Grid.Column="1"
+                            OnColor="#5E2AD8"
+                            IsToggled="True"/>
+                    </Grid>
 
+                    <!-- Coping time picker -->
                     <VerticalStackLayout Spacing="2">
+                        <Label Text="Reminder Time" FontSize="13" TextColor="Gray"/>
                         <Picker
-                            x:Name="ReminderTimePicker"
-                            FontSize="16"
+                            x:Name="CopingTimePicker"
+                            FontSize="15"
                             TextColor="Black"
                             Title="Select Time"
                             BackgroundColor="Transparent"/>
-                        <BoxView
-                            HeightRequest="1"
-                            Color="Gray"
-                            HorizontalOptions="Fill"/>
+                        <BoxView HeightRequest="1" Color="Gray" HorizontalOptions="Fill"/>
                     </VerticalStackLayout>
 
                 </VerticalStackLayout>

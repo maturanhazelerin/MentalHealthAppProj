@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MentalHealthApp.Views.ProfilePage"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <!-- Title -->
+            <Label
+                Text="&#x1F464; Profile"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#4A90E2"/>
+
+            <!-- Avatar placeholder -->
+            <Frame
+                CornerRadius="60"
+                HeightRequest="120"
+                WidthRequest="120"
+                BackgroundColor="#EAF3FF"
+                BorderColor="#D6E8FF"
+                HorizontalOptions="Center"
+                Padding="0">
+                <Label
+                    Text="&#x1F464;"
+                    FontSize="64"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+            </Frame>
+
+            <!-- Account Info Card -->
+            <Frame
+                CornerRadius="18"
+                Padding="20"
+                BackgroundColor="#F7FAFF"
+                BorderColor="#D6E8FF">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <!-- Full Name -->
+                    <VerticalStackLayout Spacing="2">
+                        <Label
+                            Text="Full Name"
+                            FontSize="13"
+                            TextColor="Gray"
+                            FontAttributes="Bold"/>
+                        <Label
+                            x:Name="FullNameLabel"
+                            FontSize="17"
+                            TextColor="Black"/>
+                        <BoxView HeightRequest="1" Color="#D6E8FF"/>
+                    </VerticalStackLayout>
+
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="2">
+                        <Label
+                            Text="Email"
+                            FontSize="13"
+                            TextColor="Gray"
+                            FontAttributes="Bold"/>
+                        <Label
+                            x:Name="EmailLabel"
+                            FontSize="17"
+                            TextColor="Black"/>
+                        <BoxView HeightRequest="1" Color="#D6E8FF"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
