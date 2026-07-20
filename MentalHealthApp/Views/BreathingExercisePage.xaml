@@ -28,15 +28,16 @@
                     <Label
                         Text="Box Breathing"
                         FontSize="22"
-                        FontAttributes="Bold"/>
+                        FontAttributes="Bold"
+                        TextColor="Black"/>
 
-                    <Label Text="1️⃣ Inhale slowly through your nose for 4 seconds." TextColor="Black" />
+                    <Label Text="1️. Inhale slowly through your nose for 4 seconds." TextColor="Black" />
 
-                    <Label Text="2️⃣ Hold your breath for 4 seconds." TextColor="Black"/>
+                    <Label Text="2️. Hold your breath for 4 seconds." TextColor="Black"/>
 
-                    <Label Text="3️⃣ Exhale slowly through your mouth for 4 seconds." TextColor="Black"/>
+                    <Label Text="3️. Exhale slowly through your mouth for 4 seconds." TextColor="Black"/>
 
-                    <Label Text="4️⃣ Hold again for 4 seconds." TextColor="Black"/>
+                    <Label Text="4️. Hold again for 4 seconds." TextColor="Black"/>
 
                     <Label Text="🔁 Repeat this cycle 5–10 times until you feel calmer."
                            TextColor="Gray"/>
