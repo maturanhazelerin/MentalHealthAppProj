@@ -1,10 +1,9 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MentalHealthApp.Views.StretchingPage"
-    BackgroundColor="White"
-    Title="Stretching">
+    BackgroundColor="White">
 
     <ScrollView>
 
@@ -13,7 +12,7 @@
             Spacing="20">
 
             <Label
-                Text="🤸 Stretching"
+                Text="&#x1F9D8; Stretching"
                 FontSize="28"
                 FontAttributes="Bold"
                 TextColor="#4A90E2"/>
@@ -29,24 +28,25 @@
                     <Label
                         Text="Simple Relaxing Stretches"
                         FontSize="22"
-                        FontAttributes="Bold"/>
+                        FontAttributes="Bold"
+                        TextColor="Black"/>
 
-                    <Label Text="🧍 Neck Stretch" />
-                    <Label Text="• Slowly tilt your head to each side." />
-                    <Label Text="• Hold for 15 seconds on each side." />
+                    <Label Text="&#x1F9A5; Neck Stretch" TextColor="Black"/>
+                    <Label Text="&#x25B6; Slowly tilt your head to each side." TextColor="Black"/>
+                    <Label Text="&#x25B6; Hold for 15 seconds on each side." TextColor="Black"/>
 
-                    <Label Text="💪 Shoulder Rolls" />
-                    <Label Text="• Roll your shoulders forward 10 times." />
-                    <Label Text="• Roll them backward 10 times." />
+                    <Label Text="&#x1F4AA; Shoulder Rolls" TextColor="Black"/>
+                    <Label Text="&#x25B6; Roll your shoulders forward 10 times." TextColor="Black"/>
+                    <Label Text="&#x25B6; Roll them backward 10 times." TextColor="Black"/>
 
-                    <Label Text="🙆 Forward Stretch" />
-                    <Label Text="• Reach toward your toes." />
-                    <Label Text="• Hold for 20 seconds without bouncing." />
+                    <Label Text="&#x1F91F; Forward Stretch" TextColor="Black"/>
+                    <Label Text="&#x25B6; Reach toward your toes." TextColor="Black"/>
+                    <Label Text="&#x25B6; Hold for 20 seconds without bouncing." TextColor="Black"/>
 
-                    <Label Text="🌬 Finish with 3 slow, deep breaths." />
+                    <Label Text="&#x1F9D8; Finish with 3 slow, deep breaths." TextColor="Black"/>
 
                     <Label
-                        Text="💙 Stretching can help reduce muscle tension and promote relaxation."
+                        Text="&#x1F4A1; Stretching can help reduce muscle tension and promote relaxation."
                         TextColor="Gray"/>
 
                 </VerticalStackLayout>

@@ -4,53 +4,191 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MentalHealthApp.Views.GroundingTechniquePage"
     BackgroundColor="White"
+    Shell.NavBarIsVisible="False"
     Title="Grounding Technique">
 
     <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20" VerticalOptions="Center">
 
-        <VerticalStackLayout
-            Padding="25"
-            Spacing="20">
-
+            <!-- Page title -->
             <Label
-                Text="🧠 Grounding Technique"
+                Text="&#x1F9E0; 5-4-3-2-1 Grounding"
                 FontSize="28"
                 FontAttributes="Bold"
-                TextColor="#4A90E2"/>
+                TextColor="#4A90E2"
+                HorizontalOptions="Center"/>
 
+            <Label
+                Text="This exercise brings you back to the present moment. Answer each prompt honestly — there are no wrong answers."
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalTextAlignment="Center"/>
+
+            <!-- ── INTRO screen ── -->
             <Frame
-                CornerRadius="18"
-                Padding="18"
-                BackgroundColor="#F7FAFF"
+                x:Name="IntroFrame"
+                CornerRadius="22"
+                Padding="24"
+                BackgroundColor="#F0F7FF"
                 BorderColor="#D6E8FF">
+                <VerticalStackLayout Spacing="18" HorizontalOptions="Center">
+                    <Label Text="&#x1F31F;" FontSize="60" HorizontalOptions="Center"/>
+                    <Label
+                        Text="Ready to ground yourself?"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalOptions="Center"/>
+                    <Label
+                        Text="You'll go through 5 senses, one step at a time. Take a deep breath and tap Start."
+                        FontSize="14"
+                        TextColor="Gray"
+                        HorizontalTextAlignment="Center"/>
+                    <Button
+                        Text="&#x25B6;  Start"
+                        BackgroundColor="#4A90E2"
+                        TextColor="White"
+                        CornerRadius="22"
+                        HeightRequest="52"
+                        FontSize="17"
+                        Clicked="OnStartClicked"/>
+                </VerticalStackLayout>
+            </Frame>
 
-                <VerticalStackLayout Spacing="15">
+            <!-- ── ACTIVE step screen ── -->
+            <Frame
+                x:Name="StepFrame"
+                IsVisible="False"
+                CornerRadius="22"
+                Padding="24"
+                BackgroundColor="#F0F7FF"
+                BorderColor="#D6E8FF">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Progress dots -->
+                    <HorizontalStackLayout x:Name="ProgressDots" HorizontalOptions="Center" Spacing="8"/>
+
+                    <!-- Step emoji + sense label -->
+                    <Label
+                        x:Name="StepEmoji"
+                        FontSize="56"
+                        HorizontalOptions="Center"/>
 
                     <Label
-                        Text="5-4-3-2-1 Method"
-                        FontSize="22"
-                        FontAttributes="Bold"/>
-
-                    <Label Text="👀 5 things you can SEE." />
-
-                    <Label Text="✋ 4 things you can TOUCH." />
-
-                    <Label Text="👂 3 things you can HEAR." />
-
-                    <Label Text="👃 2 things you can SMELL." />
-
-                    <Label Text="👅 1 thing you can TASTE." />
+                        x:Name="StepCountLabel"
+                        FontSize="13"
+                        TextColor="#4A90E2"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"/>
 
                     <Label
-                        Text="💙 This exercise helps bring your focus back to the present moment and reduce feelings of stress or anxiety."
-                        TextColor="Gray"/>
+                        x:Name="StepPrompt"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        x:Name="StepHint"
+                        FontSize="13"
+                        TextColor="Gray"
+                        HorizontalTextAlignment="Center"/>
+
+                    <!-- Answer slots (dots fill in as user types items) -->
+                    <VerticalStackLayout x:Name="AnswerSlots" Spacing="8"/>
+
+                    <!-- Input row -->
+                    <Border
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="#D6E8FF"
+                        BackgroundColor="#FFFFFF"
+                        Padding="4,0">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry
+                                x:Name="AnswerEntry"
+                                Grid.Column="0"
+                                Placeholder="Type something..."
+                                TextColor="Black"
+                                BackgroundColor="Transparent"
+                                ReturnType="Done"
+                                Completed="OnEntryCompleted"/>
+                            <Button
+                                Grid.Column="1"
+                                Text="&#x2795;"
+                                BackgroundColor="Transparent"
+                                TextColor="#4A90E2"
+                                FontSize="20"
+                                WidthRequest="44"
+                                Clicked="OnAddAnswerClicked"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Inline feedback -->
+                    <Label
+                        x:Name="FeedbackLabel"
+                        FontSize="13"
+                        TextColor="#2E7D32"
+                        HorizontalOptions="Center"
+                        IsVisible="False"/>
+
+                    <!-- Next / Skip -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,0">
+                        <Button
+                            Grid.Column="0"
+                            Text="Skip step"
+                            BackgroundColor="#EAF3FF"
+                            TextColor="#4A90E2"
+                            CornerRadius="18"
+                            HeightRequest="46"
+                            Clicked="OnSkipClicked"/>
+                        <Button
+                            x:Name="NextBtn"
+                            Grid.Column="1"
+                            Text="Next &#x2192;"
+                            BackgroundColor="#4A90E2"
+                            TextColor="White"
+                            CornerRadius="18"
+                            HeightRequest="46"
+                            IsEnabled="False"
+                            Clicked="OnNextClicked"/>
+                    </Grid>
 
                 </VerticalStackLayout>
+            </Frame>
 
+            <!-- ── COMPLETION screen ── -->
+            <Frame
+                x:Name="CompleteFrame"
+                IsVisible="False"
+                CornerRadius="22"
+                Padding="28"
+                BackgroundColor="#F0FFF4"
+                BorderColor="#A8E6CF">
+                <VerticalStackLayout Spacing="18" HorizontalOptions="Center">
+                    <Label Text="&#x1F389;" FontSize="64" HorizontalOptions="Center"/>
+                    <Label
+                        Text="Great job!"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="#2E7D32"
+                        HorizontalOptions="Center"/>
+                    <Label
+                        Text="You just completed the 5-4-3-2-1 grounding exercise. Take one more slow breath and notice how you feel."
+                        FontSize="15"
+                        TextColor="Gray"
+                        HorizontalTextAlignment="Center"/>
+                    <Button
+                        Text="&#x21BA;  Do it again"
+                        BackgroundColor="#4A90E2"
+                        TextColor="White"
+                        CornerRadius="22"
+                        HeightRequest="52"
+                        FontSize="16"
+                        Clicked="OnRestartClicked"/>
+                </VerticalStackLayout>
             </Frame>
 
         </VerticalStackLayout>
-
     </ScrollView>
 
 </ContentPage>

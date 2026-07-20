@@ -3,8 +3,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MentalHealthApp.Views.MotivationalQuotesPage"
-    BackgroundColor="White"
-    Title="Motivational Quotes">
+    BackgroundColor="White">
 
     <VerticalStackLayout
         Padding="25"
@@ -39,7 +38,7 @@
         <Button
             Text="✨ New Quote"
             BackgroundColor="#4A90E2"
-            TextColor="Black"
+            TextColor="White"
             CornerRadius="15"
             Clicked="NewQuoteClicked"/>
 
